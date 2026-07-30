@@ -523,7 +523,7 @@ export const bookSidebar = [
     ]
   },
   {
-    "label": "Дополнительная информация",
+    "label": "Приложения",
     "items": [
       {
         "label": "Обзор раздела",
@@ -534,27 +534,27 @@ export const bookSidebar = [
         "slug": "book/appendix-01-keywords"
       },
       {
-        "label": "Дополнение Б: Операторы и обозначения",
+        "label": "Приложение B: Операторы и символы",
         "slug": "book/appendix-02-operators"
       },
       {
-        "label": "Дополнение В: Выводимые типажи",
+        "label": "Приложение C: Выводимые типажи",
         "slug": "book/appendix-03-derivable-traits"
       },
       {
-        "label": "Дополнение Г - Средства разработки",
+        "label": "Приложение D: Полезные инструменты разработки",
         "slug": "book/appendix-04-useful-development-tools"
       },
       {
-        "label": "Приложение E - Редакции языка",
+        "label": "Приложение E: Редакции",
         "slug": "book/appendix-05-editions"
       },
       {
-        "label": "Приложение Е: Переводы книги",
+        "label": "Приложение F: Переводы книги",
         "slug": "book/appendix-06-translation"
       },
       {
-        "label": "Дополнение Ё - Как создаётся Rust и “Nightly Rust”",
+        "label": "Приложение G: Как создаётся Rust и Nightly Rust",
         "slug": "book/appendix-07-nightly-rust"
       }
     ]

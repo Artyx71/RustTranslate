@@ -1,6 +1,6 @@
 ---
-title: "Дополнение Ё - Как создаётся Rust и “Nightly Rust”"
-description: "Черновой русский перевод раздела «Дополнение Ё - Как создаётся Rust и “Nightly Rust”» официальной книги по Rust."
+title: "Приложение G: Как создаётся Rust и Nightly Rust"
+description: "Черновой русский перевод раздела «Приложение G: Как создаётся Rust и Nightly Rust» официальной книги по Rust."
 sourceFile: appendix-07-nightly-rust.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
 reviewStatus: draft

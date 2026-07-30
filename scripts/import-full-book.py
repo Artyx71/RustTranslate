@@ -22,11 +22,23 @@ from pathlib import Path
 
 
 REVIEWED_SOURCES = {
+    "title-page.md",
     "ch00-00-introduction.md",
     "ch01-00-getting-started.md",
     "ch01-01-installation.md",
     "ch01-02-hello-world.md",
     "ch01-03-hello-cargo.md",
+}
+
+APPENDIX_TITLES_RU = {
+    "appendix-00.md": "Приложения",
+    "appendix-01-keywords.md": "Приложение A: Ключевые слова",
+    "appendix-02-operators.md": "Приложение B: Операторы и символы",
+    "appendix-03-derivable-traits.md": "Приложение C: Выводимые типажи",
+    "appendix-04-useful-development-tools.md": "Приложение D: Полезные инструменты разработки",
+    "appendix-05-editions.md": "Приложение E: Редакции",
+    "appendix-06-translation.md": "Приложение F: Переводы книги",
+    "appendix-07-nightly-rust.md": "Приложение G: Как создаётся Rust и Nightly Rust",
 }
 
 SPECIAL_LEGACY_FILES = {
@@ -900,6 +912,7 @@ def main() -> int:
         if missing:
             warnings[source] = sorted(set(missing))
         title, body = extract_title(raw, entry.english_title)
+        title = APPENDIX_TITLES_RU.get(source, title)
         body = rewrite_links(body, legacy_to_current, slug_by_source)
         body = normalize_markdown(body)
         body = add_source_anchors(

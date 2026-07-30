@@ -1,6 +1,6 @@
 ---
-title: "Приложение Е: Переводы книги"
-description: "Черновой русский перевод раздела «Приложение Е: Переводы книги» официальной книги по Rust."
+title: "Приложение F: Переводы книги"
+description: "Черновой русский перевод раздела «Приложение F: Переводы книги» официальной книги по Rust."
 sourceFile: appendix-06-translation.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
 reviewStatus: draft

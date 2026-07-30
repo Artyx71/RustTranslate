@@ -1,6 +1,6 @@
 ---
-title: "Приложение E - Редакции языка"
-description: "Черновой русский перевод раздела «Приложение E - Редакции языка» официальной книги по Rust."
+title: "Приложение E: Редакции"
+description: "Черновой русский перевод раздела «Приложение E: Редакции» официальной книги по Rust."
 sourceFile: appendix-05-editions.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
 reviewStatus: draft

@@ -1,12 +1,12 @@
 {
   "upstream": "https://github.com/rust-lang/book",
   "sourceCommit": "917544888a55e4da7109bdba8c88c893c0da70f4",
-  "checkedAt": "2026-07-30",
+  "checkedAt": "2026-07-31",
   "pages": {
     "src/content/docs/book/title-page.md": {
       "source": "title-page.md",
       "sha256": "ca6eef3fd68a77c5bfe0544190a939000b44af339958f821b7b54d33f9f3a5aa",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/foreword.md": {
       "source": "foreword.md",

@@ -1,6 +1,6 @@
 ---
-title: "Дополнение В: Выводимые типажи"
-description: "Черновой русский перевод раздела «Дополнение В: Выводимые типажи» официальной книги по Rust."
+title: "Приложение C: Выводимые типажи"
+description: "Черновой русский перевод раздела «Приложение C: Выводимые типажи» официальной книги по Rust."
 sourceFile: appendix-03-derivable-traits.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
 reviewStatus: draft

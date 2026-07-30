@@ -1,6 +1,6 @@
 ---
-title: "Дополнительная информация"
-description: "Черновой русский перевод раздела «Дополнительная информация» официальной книги по Rust."
+title: "Приложения"
+description: "Черновой русский перевод раздела «Приложения» официальной книги по Rust."
 sourceFile: appendix-00.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
 reviewStatus: draft
