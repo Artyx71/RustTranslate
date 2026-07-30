@@ -1,3 +1,14 @@
 This repository is licensed under the Apache License, Version 2.0
 <LICENSE-APACHE or https://www.apache.org/licenses/LICENSE-2.0> or the MIT
 license <LICENSE-MIT or https://opensource.org/licenses/MIT>, at your option.
+
+The book text is derived from The Rust Programming Language by the Rust
+Project Developers:
+https://github.com/rust-lang/book
+
+Russian draft text for chapters 2–16 and 18–21 and the appendices is adapted
+from the rust-lang-ru community translation and its contributors:
+https://github.com/rust-lang-ru/book
+
+Both upstream repositories distribute their book materials under the same
+MIT OR Apache-2.0 dual license.

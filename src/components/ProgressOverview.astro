@@ -1,8 +1,18 @@
-<section class="overview" data-progress-overview>
+---
+import { bookPageSlugs } from '../data/book-navigation.mjs';
+
+const totalPages = bookPageSlugs.length;
+---
+
+<section
+	class="overview"
+	data-progress-overview
+	data-pages={JSON.stringify(bookPageSlugs)}
+>
 	<div class="ring" aria-hidden="true"><span>0%</span></div>
 	<div>
 		<p class="eyebrow">Ваш прогресс</p>
-		<strong><span data-count>0</span> из 5 разделов первой главы</strong>
+		<strong><span data-count>0</span> из {totalPages} разделов книги</strong>
 		<p class="hint">Сохраняется локально в этом браузере.</p>
 	</div>
 </section>
@@ -12,13 +22,12 @@
 
 	function renderOverview() {
 		document.querySelectorAll('[data-progress-overview]').forEach((overview) => {
-			const links = [
-				'book/introduction/',
-				'book/01-getting-started/',
-				'book/01-installation/',
-				'book/01-hello-world/',
-				'book/01-hello-cargo/',
-			];
+			let links = [];
+			try {
+				links = JSON.parse(overview.getAttribute('data-pages') ?? '[]');
+			} catch {
+				links = [];
+			}
 			let completed = [];
 			try {
 				const value = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
@@ -27,7 +36,7 @@
 				completed = [];
 			}
 			const count = links.filter((slug) => completed.some((path) => path.endsWith(slug))).length;
-			const percent = Math.round((count / links.length) * 100);
+			const percent = links.length > 0 ? Math.round((count / links.length) * 100) : 0;
 			const countNode = overview.querySelector('[data-count]');
 			const ring = overview.querySelector('.ring');
 			const percentNode = overview.querySelector('.ring span');

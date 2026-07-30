@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { bookSidebar } from './src/data/book-navigation.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -37,23 +38,11 @@ export default defineConfig({
 			},
 			sidebar: [
 				{ label: 'О проекте', link: '/' },
-				{
-					label: 'Перед началом',
-					items: [{ label: 'Введение', slug: 'book/introduction' }],
-				},
-				{
-					label: '1. С чего начать',
-					items: [
-						{ label: 'Обзор главы', slug: 'book/01-getting-started' },
-						{ label: '1.1. Установка', slug: 'book/01-installation' },
-						{ label: '1.2. Привет, мир!', slug: 'book/01-hello-world' },
-						{ label: '1.3. Знакомство с Cargo', slug: 'book/01-hello-cargo' },
-					],
-				},
+				...bookSidebar,
 				{
 					label: 'Перевод',
 					items: [
-						{ label: 'Статус и дорожная карта', slug: 'translation-status' },
+						{ label: 'Статус и качество', slug: 'translation-status' },
 						{
 							label: 'Английский оригинал',
 							link: 'https://doc.rust-lang.org/book/',

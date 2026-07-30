@@ -11,6 +11,10 @@ sidebar:
     variant: success
 ---
 
+<a id="hello-world" class="source-anchor"></a>
+
+
+
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
   <span>Статус: сверено</span>
@@ -26,6 +30,10 @@ sidebar:
 IDE поддерживают Rust через `rust-analyzer`; подробнее инструменты описаны в
 [приложении D оригинала](https://doc.rust-lang.org/book/appendix-04-useful-development-tools.html).
 :::
+
+
+
+<a id="project-directory-setup" class="source-anchor"></a>
 
 ## Подготовка папки проекта
 
@@ -49,6 +57,10 @@ $ cd hello_world
 > mkdir hello_world
 > cd hello_world
 ```
+
+
+
+<a id="rust-program-basics" class="source-anchor"></a>
 
 ## Основы программы на Rust
 
@@ -88,6 +100,10 @@ Hello, world!
 
 Если строка появилась — поздравляем! Вы официально написали программу на Rust.
 Добро пожаловать в ряды Rust-разработчиков.
+
+
+
+<a id="the-anatomy-of-a-rust-program" class="source-anchor"></a>
 
 ## Анатомия программы на Rust
 
@@ -138,6 +154,10 @@ println!("Hello, world!");
 `println!("Ответ: {}", 42)` превратится в подходящий код ещё до запуска
 программы.
 :::
+
+
+
+<a id="compilation-and-execution" class="source-anchor"></a>
 
 ## Компиляция и запуск
 

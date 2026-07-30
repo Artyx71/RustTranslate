@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sync:check": "node scripts/check-upstream.mjs"
+    "sync:check": "node scripts/check-upstream.mjs",
+    "validate": "npm run build && node scripts/check-built-site.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.41.5",
