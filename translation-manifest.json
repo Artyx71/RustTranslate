@@ -1,0 +1,27 @@
+{
+  "upstream": "https://github.com/rust-lang/book",
+  "sourceCommit": "917544888a55e4da7109bdba8c88c893c0da70f4",
+  "checkedAt": "2026-07-30",
+  "pages": {
+    "src/content/docs/book/introduction.md": {
+      "source": "ch00-00-introduction.md",
+      "sha256": "2eba711175d633b5c6bf2585bcb6382fef4eec2b39f18689a1a2b9134dd9d273"
+    },
+    "src/content/docs/book/01-getting-started.md": {
+      "source": "ch01-00-getting-started.md",
+      "sha256": "152b24e7ca44a75c8b092d0c4eabce84ee82224978bf666ef627799e97f922db"
+    },
+    "src/content/docs/book/01-installation.md": {
+      "source": "ch01-01-installation.md",
+      "sha256": "5796f74894f69e71d937ef93be972815294c6047c65038981d4d155e89d890c4"
+    },
+    "src/content/docs/book/01-hello-world.md": {
+      "source": "ch01-02-hello-world.md",
+      "sha256": "645189892417cf5431fafb29c4e9b413db2c8cb07fb99e993efaf3c3e9d7a143"
+    },
+    "src/content/docs/book/01-hello-cargo.md": {
+      "source": "ch01-03-hello-cargo.md",
+      "sha256": "61369f359b84b646fc3773eb569a26bc18ba6edb4cf2be06a84472c7054c0e39"
+    }
+  }
+}

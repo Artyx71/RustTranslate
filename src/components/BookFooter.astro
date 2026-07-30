@@ -1,0 +1,9 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import ProgressMarker from './ProgressMarker.astro';
+
+const isBookPage = Astro.url.pathname.includes('/book/');
+---
+
+{isBookPage && <ProgressMarker />}
+<DefaultFooter />

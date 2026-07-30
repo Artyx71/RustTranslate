@@ -1,0 +1,99 @@
+<section class="overview" data-progress-overview>
+	<div class="ring" aria-hidden="true"><span>0%</span></div>
+	<div>
+		<p class="eyebrow">Ваш прогресс</p>
+		<strong><span data-count>0</span> из 5 разделов первой главы</strong>
+		<p class="hint">Сохраняется локально в этом браузере.</p>
+	</div>
+</section>
+
+<script>
+	const storageKey = 'rust-book-ru:completed:v1';
+
+	function renderOverview() {
+		document.querySelectorAll('[data-progress-overview]').forEach((overview) => {
+			const links = [
+				'book/introduction/',
+				'book/01-getting-started/',
+				'book/01-installation/',
+				'book/01-hello-world/',
+				'book/01-hello-cargo/',
+			];
+			let completed = [];
+			try {
+				const value = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+				if (Array.isArray(value)) completed = value;
+			} catch {
+				completed = [];
+			}
+			const count = links.filter((slug) => completed.some((path) => path.endsWith(slug))).length;
+			const percent = Math.round((count / links.length) * 100);
+			const countNode = overview.querySelector('[data-count]');
+			const ring = overview.querySelector('.ring');
+			const percentNode = overview.querySelector('.ring span');
+			if (countNode) countNode.textContent = String(count);
+			if (percentNode) percentNode.textContent = `${percent}%`;
+			if (ring instanceof HTMLElement) ring.style.setProperty('--progress', `${percent * 3.6}deg`);
+		});
+	}
+
+	renderOverview();
+	window.addEventListener('rust-progress-change', renderOverview);
+</script>
+
+<style>
+	.overview {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 1rem;
+		background: color-mix(in srgb, var(--sl-color-gray-6) 66%, transparent);
+	}
+
+	.ring {
+		--progress: 0deg;
+		display: grid;
+		width: 4.5rem;
+		aspect-ratio: 1;
+		flex: none;
+		place-items: center;
+		border-radius: 50%;
+		background: conic-gradient(var(--sl-color-accent) var(--progress), var(--sl-color-gray-5) 0);
+	}
+
+	.ring::before {
+		content: '';
+		grid-area: 1 / 1;
+		width: 3.55rem;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--sl-color-black);
+	}
+
+	.ring span {
+		z-index: 1;
+		grid-area: 1 / 1;
+		font-size: var(--sl-text-sm);
+		font-weight: 800;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	.eyebrow {
+		color: var(--sl-color-accent-high);
+		font-size: var(--sl-text-xs);
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.hint {
+		margin-top: 0.2rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+</style>

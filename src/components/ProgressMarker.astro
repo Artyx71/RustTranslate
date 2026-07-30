@@ -1,0 +1,123 @@
+---
+const pageKey = Astro.url.pathname;
+---
+
+<section class="progress-marker" data-progress-marker data-page-key={pageKey}>
+	<div>
+		<strong>Прогресс чтения</strong>
+		<p>Отметка хранится только в этом браузере и не имеет срока действия.</p>
+	</div>
+	<button type="button" aria-pressed="false">
+		<span class="mark">○</span>
+		<span class="label">Отметить прочитанным</span>
+	</button>
+</section>
+
+<script>
+	const storageKey = 'rust-book-ru:completed:v1';
+
+	function readCompleted() {
+		try {
+			const value = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+			return Array.isArray(value) ? new Set(value) : new Set();
+		} catch {
+			return new Set();
+		}
+	}
+
+	function paintSidebar(completed) {
+		document.querySelectorAll('.sidebar-content a[href]').forEach((link) => {
+			if (!(link instanceof HTMLAnchorElement)) return;
+			link.classList.toggle('is-complete', completed.has(new URL(link.href).pathname));
+		});
+	}
+
+	document.querySelectorAll('[data-progress-marker]').forEach((marker) => {
+		if (!(marker instanceof HTMLElement) || marker.dataset.ready === 'true') return;
+		marker.dataset.ready = 'true';
+		const pageKey = marker.dataset.pageKey;
+		const button = marker.querySelector('button');
+		const label = marker.querySelector('.label');
+		const mark = marker.querySelector('.mark');
+		if (!pageKey || !(button instanceof HTMLButtonElement) || !label || !mark) return;
+
+		const render = () => {
+			const completed = readCompleted();
+			const isComplete = completed.has(pageKey);
+			button.setAttribute('aria-pressed', String(isComplete));
+			button.classList.toggle('complete', isComplete);
+			label.textContent = isComplete ? 'Прочитано' : 'Отметить прочитанным';
+			mark.textContent = isComplete ? '✓' : '○';
+			paintSidebar(completed);
+		};
+
+		button.addEventListener('click', () => {
+			const completed = readCompleted();
+			if (completed.has(pageKey)) completed.delete(pageKey);
+			else completed.add(pageKey);
+			localStorage.setItem(storageKey, JSON.stringify([...completed]));
+			render();
+			window.dispatchEvent(new CustomEvent('rust-progress-change'));
+		});
+
+		render();
+	});
+
+	paintSidebar(readCompleted());
+</script>
+
+<style>
+	.progress-marker {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		margin: 3rem 0 1.5rem;
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.9rem;
+		background: color-mix(in srgb, var(--sl-color-gray-6) 72%, transparent);
+	}
+
+	p {
+		margin: 0.2rem 0 0;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+
+	button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		flex: none;
+		padding: 0.65rem 0.85rem;
+		color: var(--sl-color-white);
+		background: transparent;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.65rem;
+		cursor: pointer;
+		font: inherit;
+		font-weight: 700;
+	}
+
+	button:hover {
+		border-color: var(--sl-color-accent);
+	}
+
+	button.complete {
+		color: #8fdfac;
+		border-color: #43865c;
+		background: color-mix(in srgb, #43865c 13%, transparent);
+	}
+
+	@media (max-width: 34rem) {
+		.progress-marker {
+			align-items: stretch;
+			flex-direction: column;
+		}
+
+		button {
+			justify-content: center;
+		}
+	}
+</style>
