@@ -43,7 +43,7 @@ HTML-версия книги доступна
 > **🚨 Предпочитаете более интерактивный процесс обучения? Попробуйте другую версию Rust Book, в которой есть: контрольные вопросы, цветовое выделение, наглядные визуализации и многое другое**: [https://rust-book.cs.brown.edu](https://rust-book.cs.brown.edu)
 
 
-[раздел «Установка» главы 1]: /RustTranslate/book/01-installation/
+[разделе «Установка» главы 1]: /RustTranslate/book/01-installation/
 [приложении E]: /RustTranslate/book/appendix-05-editions/
 [в бумажном и электронном форматах от No Starch Press]: https://nostarch.com/rust-programming-language-3rd-edition
 [переводов]: /RustTranslate/book/appendix-06-translation/
