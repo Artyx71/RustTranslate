@@ -206,22 +206,22 @@
     "src/content/docs/book/10-generics.md": {
       "source": "ch10-00-generics.md",
       "sha256": "d020e896ebc0b986fcddcbab0511462ebb9e4ca4b6ebdb456b2993041f2614af",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/10-syntax.md": {
       "source": "ch10-01-syntax.md",
       "sha256": "c88e9d9404ce16c820b4f4f84af73f40b4eb4978020dc3a1cead90ba0ac2569a",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/10-traits.md": {
       "source": "ch10-02-traits.md",
       "sha256": "705ae11758c687175e47104a302a9b5f694d04d683bffc28dcc61ffe9a0dc80e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/10-lifetime-syntax.md": {
       "source": "ch10-03-lifetime-syntax.md",
       "sha256": "8660fe043e6ca70645f6734f357dc61224ecd4e3454ebde7b696f89d6a0d6e91",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/11-testing.md": {
       "source": "ch11-00-testing.md",

@@ -61,6 +61,10 @@ REVIEWED_SOURCES = {
     "ch09-01-unrecoverable-errors-with-panic.md",
     "ch09-02-recoverable-errors-with-result.md",
     "ch09-03-to-panic-or-not-to-panic.md",
+    "ch10-00-generics.md",
+    "ch10-01-syntax.md",
+    "ch10-02-traits.md",
+    "ch10-03-lifetime-syntax.md",
 }
 
 APPENDIX_TITLES_RU = {
