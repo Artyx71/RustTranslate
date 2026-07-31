@@ -1,29 +1,22 @@
 ---
-title: "Компактное управление потоком выполнения с if let"
-description: "Черновой русский перевод раздела «Компактное управление потоком выполнения с if let» официальной книги по Rust."
+title: "Компактное управление потоком с if let и let...else"
+description: "Лаконичная обработка шаблонов с помощью if let и let...else в Rust."
 sourceFile: ch06-03-if-let.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: сверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: сверено с актуальным оригиналом</span>
 </div>
 
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
-
 <a id="concise-control-flow-with-if-let-and-letelse" class="source-anchor"></a>
-
-<a id="summary" class="source-anchor"></a>
 
 Синтаксис `if let` позволяет скомбинировать `if` и `let` в менее многословную конструкцию, и затем обработать значения соответствующе только одному шаблону, одновременно игнорируя все остальные. Рассмотрим программу в листинге 6-6, которая обрабатывает сопоставление значения `Option<u8>` в переменной `config_max`, но хочет выполнить код только в том случае, если значение является вариантом `Some`.
 
@@ -75,9 +68,89 @@ sidebar:
     }
 ```
 
-Если у вас есть ситуация в которой ваша программа имеет логику которая слишком многословна для того чтобы её выражать используя `match`, помните, о том, что также в вашем наборе инструментов Rust есть `if let`.
-
 <a id="staying-on-the-happy-path-with-letelse" class="source-anchor"></a>
+
+## Основной путь с `let...else`
+
+Распространённый шаблон — выполнить вычисление, когда значение присутствует, а иначе вернуть значение по умолчанию. Продолжим пример с монетами, вариант `Quarter` которых содержит `UsState`. Допустим, мы хотим по-разному описывать штат на монете в зависимости от его возраста. Сначала добавим для `UsState` метод проверки года появления штата:
+
+```rust
+impl UsState {
+    fn existed_in(&self, year: u16) -> bool {
+        match self {
+            UsState::Alabama => year >= 1819,
+            UsState::Alaska => year >= 1959,
+            // -- snip --
+        }
+    }
+}
+```
+
+Затем можно сопоставить тип монеты с помощью `if let`. Переменная `state` появится внутри тела условия, как в листинге 6-7.
+
+```rust
+fn describe_state_quarter(coin: Coin) -> Option<String> {
+    if let Coin::Quarter(state) = coin {
+        if state.existed_in(1900) {
+            Some(format!("{state:?} is pretty old, for America!"))
+        } else {
+            Some(format!("{state:?} is relatively new."))
+        }
+    } else {
+        None
+    }
+}
+```
+
+<span class="caption">Листинг 6-7: проверка существования штата в 1900 году с помощью вложенных условий внутри <code>if let</code></span>
+
+Код работает, но основное вычисление оказалось вложено в `if let`. Если логика усложнится, связь между верхнеуровневыми ветвями станет труднее проследить. Можно воспользоваться тем, что выражения возвращают значения: получить `state` из `if let`, а в другой ветви досрочно выйти из функции, как в листинге 6-8. Аналогичное решение возможно и с `match`.
+
+```rust
+fn describe_state_quarter(coin: Coin) -> Option<String> {
+    let state = if let Coin::Quarter(state) = coin {
+        state
+    } else {
+        return None;
+    };
+
+    if state.existed_in(1900) {
+        Some(format!("{state:?} is pretty old, for America!"))
+    } else {
+        Some(format!("{state:?} is relatively new."))
+    }
+}
+```
+
+<span class="caption">Листинг 6-8: <code>if let</code> возвращает значение или досрочно завершает функцию</span>
+
+Но и этот вариант неидеален: одна ветвь `if let` возвращает значение, а другая полностью завершает функцию.
+
+Для такого распространённого случая в Rust существует `let...else`. Слева от `=` указывается шаблон, справа — выражение, как в `if let`, но вместо ветви `if` остаётся только `else`. При совпадении шаблона связанные переменные становятся доступны во внешней области. Если шаблон не совпал, выполняется ветвь `else`, которая должна прервать текущий поток выполнения, например вернуть управление из функции.
+
+В листинге 6-9 показана версия листинга 6-8 с `let...else`:
+
+```rust
+fn describe_state_quarter(coin: Coin) -> Option<String> {
+    let Coin::Quarter(state) = coin else {
+        return None;
+    };
+
+    if state.existed_in(1900) {
+        Some(format!("{state:?} is pretty old, for America!"))
+    } else {
+        Some(format!("{state:?} is relatively new."))
+    }
+}
+```
+
+<span class="caption">Листинг 6-9: <code>let...else</code> делает поток выполнения понятнее</span>
+
+Так основной, успешный путь остаётся в теле функции без двух существенно различающихся ветвей управления, как было с `if let`.
+
+Если логика программы слишком многословна для `match`, помните, что в вашем наборе инструментов есть и `if let`, и `let...else`.
+
+<a id="summary" class="source-anchor"></a>
 
 ## Итоги
 

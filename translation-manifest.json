@@ -116,22 +116,22 @@
     "src/content/docs/book/06-enums.md": {
       "source": "ch06-00-enums.md",
       "sha256": "efa473933293ae1d6cdca81c2efd61e9d2a602d43f4b8978b7bd145ec8e6c2c1",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/06-defining-an-enum.md": {
       "source": "ch06-01-defining-an-enum.md",
       "sha256": "d0958df229fd25f89f140896449ce69bbd6f40db8398a99e4a53635dba0438f2",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/06-match.md": {
       "source": "ch06-02-match.md",
       "sha256": "db9a32dfa0c24d89d74362e0bbdb9e5793a6e61fe3aa487b67897b1cb3f90899",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/06-if-let.md": {
       "source": "ch06-03-if-let.md",
       "sha256": "f6fcaea8b33c8a39aedc4209b7b8bb57a389ab8c64ff051a1793f0c0e025e1da",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/07-managing-growing-projects-with-packages-crates-and-modules.md": {
       "source": "ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",

@@ -43,6 +43,10 @@ REVIEWED_SOURCES = {
     "ch05-01-defining-structs.md",
     "ch05-02-example-structs.md",
     "ch05-03-method-syntax.md",
+    "ch06-00-enums.md",
+    "ch06-01-defining-an-enum.md",
+    "ch06-02-match.md",
+    "ch06-03-if-let.md",
 }
 
 APPENDIX_TITLES_RU = {

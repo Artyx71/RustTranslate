@@ -134,7 +134,7 @@ export const bookSidebar = [
         "slug": "book/06-match"
       },
       {
-        "label": "6.3. Компактное управление потоком выполнения с if let",
+        "label": "6.3. Компактное управление потоком с if let и let...else",
         "slug": "book/06-if-let"
       }
     ]
