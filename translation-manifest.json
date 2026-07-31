@@ -136,32 +136,32 @@
     "src/content/docs/book/07-managing-growing-projects-with-packages-crates-and-modules.md": {
       "source": "ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
       "sha256": "d5dcbe4f7799c942a95051d313df3b70383a1835cff1fb71510c027c4581a242",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/07-packages-and-crates.md": {
       "source": "ch07-01-packages-and-crates.md",
       "sha256": "7141297fcc8bd0d0cb4e850b9f853574ddbb15b48a8b56c615539979c8a9e27e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/07-defining-modules-to-control-scope-and-privacy.md": {
       "source": "ch07-02-defining-modules-to-control-scope-and-privacy.md",
       "sha256": "9a47196bd42516d57eaa32a2813db3f89d404ef3a02f78fb465329acc9c95571",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/07-paths-for-referring-to-an-item-in-the-module-tree.md": {
       "source": "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
       "sha256": "ed9bb2ccb89214a0a47050c4870105a36916c35e634ea68486e5cc669804286b",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/07-bringing-paths-into-scope-with-the-use-keyword.md": {
       "source": "ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
       "sha256": "0eb94c4c75fd6fc0cf8f4f13170b277888f72da4d1603a3f6094859e1de95a8f",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/07-separating-modules-into-different-files.md": {
       "source": "ch07-05-separating-modules-into-different-files.md",
       "sha256": "f71fdf4512195e4c048c6b9c89e5575fea219332099660464e1b2a279f9d5782",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/08-common-collections.md": {
       "source": "ch08-00-common-collections.md",

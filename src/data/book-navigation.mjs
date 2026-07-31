@@ -140,7 +140,7 @@ export const bookSidebar = [
     ]
   },
   {
-    "label": "7. Управление растущими проектами с помощью пакетов, крейтов и модулей",
+    "label": "7. Пакеты, крейты и модули",
     "items": [
       {
         "label": "Обзор раздела",
@@ -151,7 +151,7 @@ export const bookSidebar = [
         "slug": "book/07-packages-and-crates"
       },
       {
-        "label": "7.2. Определение модулей для контроля видимости и закрытости",
+        "label": "7.2. Управление областью видимости и приватностью с помощью модулей",
         "slug": "book/07-defining-modules-to-control-scope-and-privacy"
       },
       {

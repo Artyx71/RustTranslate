@@ -47,6 +47,12 @@ REVIEWED_SOURCES = {
     "ch06-01-defining-an-enum.md",
     "ch06-02-match.md",
     "ch06-03-if-let.md",
+    "ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
+    "ch07-01-packages-and-crates.md",
+    "ch07-02-defining-modules-to-control-scope-and-privacy.md",
+    "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+    "ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+    "ch07-05-separating-modules-into-different-files.md",
 }
 
 APPENDIX_TITLES_RU = {

@@ -1,27 +1,22 @@
 ---
 title: "Разделение модулей на разные файлы"
-description: "Черновой русский перевод раздела «Разделение модулей на разные файлы» официальной книги по Rust."
+description: "Размещение модулей и подмодулей Rust в отдельных файлах."
 sourceFile: ch07-05-separating-modules-into-different-files.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: сверено
+    variant: success
 ---
 
 <a id="alternate-file-paths" class="compat-anchor"></a>
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: сверено с актуальным оригиналом</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="separating-modules-into-different-files" class="source-anchor"></a>
 

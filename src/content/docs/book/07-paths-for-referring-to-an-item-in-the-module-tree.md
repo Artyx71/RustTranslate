@@ -1,25 +1,20 @@
 ---
 title: "Пути для ссылки на элемент в дереве модулей"
-description: "Черновой русский перевод раздела «Пути для ссылки на элемент в дереве модулей» официальной книги по Rust."
+description: "Абсолютные и относительные пути, приватность и pub в дереве модулей Rust."
 sourceFile: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: сверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: сверено с актуальным оригиналом</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="paths-for-referring-to-an-item-in-the-module-tree" class="source-anchor"></a>
 
@@ -111,7 +106,7 @@ error: could not compile `restaurant` (lib) due to 2 previous errors
 
 <a id="exposing-paths-with-the-pub-keyword" class="source-anchor"></a>
 
-### Раскрываем приватные пути с помощью ключевого слова `pub`<a id="exposing-paths-with-the-pub-keyword"></a>
+### Открытие путей с помощью ключевого слова `pub`
 
 Давайте вернёмся к ошибке в листинге 7-4, которая говорит, что модуль `hosting` является приватным. Мы хотим, чтобы функция `eat_at_restaurant` из родительского модуля имела доступ к функции `add_to_waitlist` в дочернем модуле, поэтому мы помечаем модуль `hosting` ключевым словом `pub`, как показано в листинге 7-5.
 
