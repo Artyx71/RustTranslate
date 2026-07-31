@@ -1,31 +1,27 @@
 ---
-title: "Замыкания: анонимные функции, которые запечатлевают (\"захватывают\") своё окружение"
-description: "Черновой русский перевод раздела «Замыкания: анонимные функции, которые запечатлевают (\"захватывают\") своё окружение» официальной книги по Rust."
+title: "Замыкания"
+description: "Проверенный русский перевод раздела о замыканиях и захвате окружения в Rust."
 sourceFile: ch13-01-closures.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="closures" class="source-anchor"></a>
 
 <!-- Old heading. Do not remove or links may break. -->
 
 <a id="closures-anonymous-functions-that-can-capture-their-environment"></a>
+<a id="closures-anonymous-functions-that-capture-their-environment" class="compat-anchor"></a>
 
 
 Замыкания в Rust - это анонимные функции, которые можно сохранять в переменных или передавать в качестве аргументов другим функциям. Вы можете создать замыкание в одном месте, а затем вызвать его в каком-нибудь другом, чтобы выполнить обработку в ином контексте. В отличие от функций, замыкания могут использовать значения из области видимости в которой они были определены. Мы продемонстрируем, как эти функции замыканий открывают возможности для повторного использования кода и изменения его поведения.
@@ -35,6 +31,7 @@ sidebar:
 <a id="creating-an-abstraction-of-behavior-with-closures"></a>
 <a id="refactoring-using-functions"></a>
 <a id="refactoring-with-closures-to-store-code"></a>
+<a id="capturing-the-environment-with-closures" class="compat-anchor"></a>
 
 <a id="capturing-the-environment" class="source-anchor"></a>
 
@@ -123,6 +120,7 @@ The user with preference None gets Blue
 Интересным аспектом здесь является то, что мы передали замыкание, которое вызывает `self.most_stocked()` текущего экземпляра `Inventory`. Стандартной библиотеке не нужно знать ничего о типах `Inventory` или `ShirtColor`, которые мы определили, или о логике, которую мы хотим использовать в этом сценарии. Замыкание фиксирует неизменяемую ссылку на `self` `Inventory` и передаёт её с указанным нами кодом в метод `unwrap_or_else`. А вот функции не могут фиксировать своё окружение таким образом.
 
 <a id="inferring-and-annotating-closure-types" class="source-anchor"></a>
+<a id="closure-type-inference-and-annotation" class="compat-anchor"></a>
 
 ### Выведение и аннотация типов замыкания
 
@@ -305,6 +303,7 @@ fn main() {
 <a id="moving-captured-values-out-of-the-closure-and-the-fn-traits"></a>
 
 <a id="moving-captured-values-out-of-closures" class="source-anchor"></a>
+<a id="moving-captured-values-out-of-closures-and-the-fn-traits" class="compat-anchor"></a>
 
 ### Перемещение захваченных значений из замыканий и трейты `Fn`
 

@@ -76,6 +76,11 @@ REVIEWED_SOURCES = {
     "ch12-04-testing-the-librarys-functionality.md",
     "ch12-05-working-with-environment-variables.md",
     "ch12-06-writing-to-stderr-instead-of-stdout.md",
+    "ch13-00-functional-features.md",
+    "ch13-01-closures.md",
+    "ch13-02-iterators.md",
+    "ch13-03-improving-our-io-project.md",
+    "ch13-04-performance.md",
 }
 
 APPENDIX_TITLES_RU = {

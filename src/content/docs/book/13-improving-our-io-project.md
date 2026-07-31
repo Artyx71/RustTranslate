@@ -1,25 +1,20 @@
 ---
 title: "Улучшение нашего проекта с вводом/выводом"
-description: "Черновой русский перевод раздела «Улучшение нашего проекта с вводом/выводом» официальной книги по Rust."
+description: "Проверенный русский перевод раздела об улучшении minigrep с помощью итераторов."
 sourceFile: ch13-03-improving-our-io-project.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="improving-our-io-project" class="source-anchor"></a>
 
@@ -31,11 +26,11 @@ sidebar:
 
 В листинге 12-6 мы добавили код, который принимает срез значений `String` и создаёт экземпляр структуры `Config` путём индексации среза и клонирования значений, позволяя структуре `Config` владеть этими значениями. В листинге 13-17 мы воспроизвели реализацию функции `Config::build`, как это было в листинге 12-23:
 
-<span class="filename">Файл: src/lib.rs</span>
+<span class="filename">Файл: src/main.rs</span>
 
 ```rust
 impl Config {
-    pub fn build(args: &[String]) -> Result<Config, &'static str> {
+    fn build(args: &[String]) -> Result<Config, &'static str> {
         if args.len() < 3 {
             return Err("not enough arguments");
         }
@@ -104,13 +99,13 @@ fn main() {
 
 Функция `env::args` возвращает итератор! Вместо того чтобы собирать значения итератора в вектор и затем передавать срез в `Config::build`, теперь мы передаём владение итератором, возвращённым из `env::args` в `Config::build` напрямую.
 
-Далее нам нужно обновить определение `Config::build`. В файле *src/lib.rs* вашего проекта ввода-вывода изменим сигнатуру `Config::build` так, чтобы она выглядела как в листинге 13-19. Это все ещё не скомпилируется, потому что нам нужно обновить тело функции.
+Далее обновим определение `Config::build` в *src/main.rs*, как показано в листинге 13-19. Код пока не скомпилируется, потому что следом нужно изменить тело функции.
 
-<span class="filename">Файл: src/lib.rs</span>
+<span class="filename">Файл: src/main.rs</span>
 
 ```rust
 impl Config {
-    pub fn build(
+    fn build(
         mut args: impl Iterator<Item = String>,
     ) -> Result<Config, &'static str> {
         // --snip--
@@ -125,16 +120,17 @@ impl Config {
 Поскольку мы владеем `args` и будем изменять `args` в процессе итерации над ним, мы можем добавить ключевое слово `mut` в спецификацию параметра `args`, чтобы сделать его изменяемым.
 
 <a id="using-iterator-trait-methods" class="source-anchor"></a>
+<a id="using-iterator-trait-methods-instead-of-indexing" class="compat-anchor"></a>
 
 #### Использование методов типажа `Iterator` вместо индексов
 
 Далее мы подправим содержимое `Config::build`. Поскольку `args` реализует признак `Iterator`, мы знаем, что можем вызвать у него метод `next`! В листинге 13-20 код из листинга 12-23 обновлён для использования метода `next`:
 
-<span class="filename">Файл: src/lib.rs</span>
+<span class="filename">Файл: src/main.rs</span>
 
 ```rust
 impl Config {
-    pub fn build(
+    fn build(
         mut args: impl Iterator<Item = String>,
     ) -> Result<Config, &'static str> {
         args.next();
@@ -165,6 +161,7 @@ impl Config {
 Помните, что первое значение в возвращаемых данных `env::args` - это имя программы. Мы хотим проигнорировать его и перейти к следующему значению, поэтому сперва мы вызываем `next` и ничего не делаем с возвращаемым значением. Затем мы вызываем `next`, чтобы получить значение, которое мы хотим поместить в поле `query` в `Config`. Если `next` возвращает `Some`, мы используем `match` для извлечения значения. Если возвращается `None`, это означает, что было задано недостаточно аргументов, и мы досрочно возвращаем значение `Err`. То же самое мы делаем для значения `file_path`.
 
 <a id="clarifying-code-with-iterator-adapters" class="source-anchor"></a>
+<a id="making-code-clearer-with-iterator-adapters" class="compat-anchor"></a>
 
 ### Делаем код понятнее с помощью адаптеров итераторов
 
@@ -203,9 +200,12 @@ pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
 
 <span class="caption">Листинг 13-22: Использование методов адаптера итератора в реализации функции <code>search</code></span>
 
-Напомним, что назначение функции `search` - вернуть все строки в `contents`, которые содержат `query`. Подобно примеру `filter` в листинге 13-16, этот код использует адаптер `filter`, чтобы сохранить только те строки, для которых `line.contains(query)` возвращает `true`. Затем мы собираем совпадающие строки в другой вектор с помощью `collect`. Так гораздо проще! Не стесняйтесь сделать такое же изменение для использования методов итератора в функции `search_case_insensitive`.
+Напомним, что назначение функции `search` — вернуть все строки в `contents`, содержащие `query`. Подобно примеру `filter` в листинге 13-16, этот код оставляет только строки, для которых `line.contains(query)` возвращает `true`, а затем собирает их в вектор с помощью `collect`. Так гораздо проще! Такое же изменение можно применить к `search_case_insensitive`.
+
+Для дальнейшего улучшения можно вернуть из `search` сам итератор: удалить `collect` и изменить возвращаемый тип на `impl Iterator<Item = &'a str>`. Тогда функция станет адаптером итератора, а результаты большого поиска будут печататься по мере нахождения благодаря ленивому вычислению. Потребуется также обновить тесты.
 
 <a id="choosing-between-loops-and-iterators" class="source-anchor"></a>
+<a id="choosing-between-loops-or-iterators" class="compat-anchor"></a>
 
 ### Выбор между циклами или итераторами
 

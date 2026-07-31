@@ -1,25 +1,20 @@
 ---
 title: "Обработка последовательности элементов с помощью итераторов"
-description: "Черновой русский перевод раздела «Обработка последовательности элементов с помощью итераторов» официальной книги по Rust."
+description: "Проверенный русский перевод раздела об обработке последовательностей с помощью итераторов."
 sourceFile: ch13-02-iterators.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="processing-a-series-of-items-with-iterators" class="source-anchor"></a>
 
@@ -190,6 +185,7 @@ warning: `iterators` (bin "iterators") generated 1 warning
 Вы можете выстроить цепочку из нескольких вызовов адаптеров итератора для выполнения сложных действий в удобочитаемом виде. Но поскольку все итераторы являются "ленивыми", для получения результатов вызовов адаптеров итератора необходимо вызвать один из методов потребляющего адаптера.
 
 <a id="closures-that-capture-their-environment" class="source-anchor"></a>
+<a id="using-closures-that-capture-their-environment" class="compat-anchor"></a>
 
 ### Использование замыканий, которые захватывают переменные окружения
 

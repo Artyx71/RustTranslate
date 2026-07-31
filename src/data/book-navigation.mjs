@@ -293,7 +293,7 @@ export const bookSidebar = [
         "slug": "book/13-functional-features"
       },
       {
-        "label": "13.1. Замыкания: анонимные функции, которые запечатлевают (\"захватывают\") своё окружение",
+        "label": "13.1. Замыкания",
         "slug": "book/13-closures"
       },
       {
@@ -305,7 +305,7 @@ export const bookSidebar = [
         "slug": "book/13-improving-our-io-project"
       },
       {
-        "label": "13.4. Сравнение производительности циклов и итераторов",
+        "label": "13.4. Производительность циклов и итераторов",
         "slug": "book/13-performance"
       }
     ]

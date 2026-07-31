@@ -281,27 +281,27 @@
     "src/content/docs/book/13-functional-features.md": {
       "source": "ch13-00-functional-features.md",
       "sha256": "13f319cc2e816545bbad17d38aa661748680f83ae67c2775fce05ee43ef541be",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/13-closures.md": {
       "source": "ch13-01-closures.md",
       "sha256": "a20cbb0b6af2a985486d9ec88f5be83dac27fd45893983bfe600a08c5faf7b6e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/13-iterators.md": {
       "source": "ch13-02-iterators.md",
       "sha256": "0c547a5ab78fc6692bb36c2cc183d2dd1ac140a979537acb49f59c6c509ac01e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/13-improving-our-io-project.md": {
       "source": "ch13-03-improving-our-io-project.md",
       "sha256": "0ba736d1914be507b6ab06bdd64ede35dc4d5ce57836b09c87dd84c177681cc9",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/13-performance.md": {
       "source": "ch13-04-performance.md",
       "sha256": "200b43a32e2bef5de723b6211bb0e6b6ca01461093ccb5c277bad1954bad0de0",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/14-more-about-cargo.md": {
       "source": "ch14-00-more-about-cargo.md",
