@@ -1,27 +1,20 @@
 ---
-title: "Исправимые ошибки с Result"
-description: "Черновой русский перевод раздела «Исправимые ошибки с Result» официальной книги по Rust."
+title: "Восстановимые ошибки с Result"
+description: "Обработка и распространение восстановимых ошибок Result в Rust."
 sourceFile: ch09-02-recoverable-errors-with-result.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: сверено
+    variant: success
 ---
-
-<a id="a-shortcut-for-propagating-errors-the--operator" class="compat-anchor"></a>
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: сверено с актуальным оригиналом</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="recoverable-errors-with-result" class="source-anchor"></a>
 
@@ -149,10 +142,10 @@ fn main() {
 >     let greeting_file = File::open("hello.txt").unwrap_or_else(|error| {
 >         if error.kind() == ErrorKind::NotFound {
 >             File::create("hello.txt").unwrap_or_else(|error| {
->                 panic!("Problem creating the file: {:?}", error);
+>                 panic!("Problem creating the file: {error:?}");
 >             })
 >         } else {
->             panic!("Problem opening the file: {:?}", error);
+>             panic!("Problem opening the file: {error:?}");
 >         }
 >     });
 > }
@@ -161,6 +154,8 @@ fn main() {
 > Несмотря на то, что данный код имеет такое же поведение как в листинге 9-5, он не содержит ни одного выражения `match` и проще для чтения. Рекомендуем вам вернуться к примеру этого раздела после того как вы прочитаете Главу 13 и изучите метод `unwrap_or_else` по документации стандартной библиотеки. Многие из методов о которых вы узнаете в документации и Главе 13 могут очистить код от больших, вложенных выражений `match` при обработке ошибок.
 
 <a id="shortcuts-for-panic-on-error" class="source-anchor"></a>
+
+<a id="shortcuts-for-panic-on-error-unwrap-and-expect" class="compat-anchor"></a>
 
 ### Лаконичные способы обработки ошибок - `unwrap` и `expect`
 
@@ -185,9 +180,8 @@ copy and paste relevant text
 -->
 
 ```text
-thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: Os {
-code: 2, kind: NotFound, message: "No such file or directory" }',
-src/main.rs:4:49
+thread 'main' panicked at src/main.rs:4:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
 ```
 
 Другой метод, похожий на `unwrap`, это `expect`, позволяющий указать сообщение об ошибке для макроса `panic!`. Использование `expect` вместо `unwrap` с предоставлением хорошего сообщения об ошибке выражает ваше намерение и делает более простым отслеживание источника паники. Синтаксис метода `expect` выглядит так:
@@ -212,9 +206,8 @@ copy and paste relevant text
 -->
 
 ```text
-thread 'main' panicked at 'hello.txt should be included in this project: Os {
-code: 2, kind: NotFound, message: "No such file or directory" }',
-src/main.rs:5:10
+thread 'main' panicked at src/main.rs:5:10:
+hello.txt should be included in this project: Os { code: 2, kind: NotFound, message: "No such file or directory" }
 ```
 
 В рабочем коде, большинство выбирает `expect` в угоду `unwrap` и добавляет описание, почему операция должна закончиться успешно. Но даже если предположение оказалось неверным, информации для отладки будет больше.
@@ -269,6 +262,8 @@ fn read_username_from_file() -> Result<String, io::Error> {
 Эта схема передачи ошибок настолько распространена в Rust, что Rust предоставляет оператор вопросительного знака `?`, чтобы облегчить эту задачу.
 
 <a id="the--operator-shortcut" class="source-anchor"></a>
+
+<a id="a-shortcut-for-propagating-errors-the--operator" class="compat-anchor"></a>
 
 #### Сокращение для проброса ошибок: оператор `?`
 
@@ -350,6 +345,8 @@ fn read_username_from_file() -> Result<String, io::Error> {
 
 <a id="where-to-use-the--operator" class="source-anchor"></a>
 
+<a id="where-the--operator-can-be-used" class="compat-anchor"></a>
+
 #### Где можно использовать оператор `?`
 
 Оператор `?` может использоваться только в функциях, тип возвращаемого значения которых совместим со значением, для которого используется `?`. Это потому, что оператор `?` определён для выполнения раннего возврата значения из функции таким же образом, как и выражение `match`, которое мы определили в листинге 9-6. В листинге 9-6 `match` использовало значение `Result`, а ответвление с ранним возвратом вернуло значение `Err(e)`. Тип возвращаемого значения функции должен быть `Result`, чтобы он был совместим с этим `return`.
@@ -429,7 +426,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 <span class="caption">Листинг 9-12: Замена <code>main</code> на return <code>Result&lt;(), E&gt;</code> позволяет использовать оператор <code>?</code> оператор над значениями <code>Result</code></span>
 
-Тип `Box<dyn Error>` является *трейт-объектом*, о котором мы поговорим в разделе ["Использование трейт-объектов, допускающих значения разных типов"] в главе 17. Пока что вы можете считать, что `Box<dyn Error>` означает "любой вид ошибки". Использование `?` для значения `Result` в функции `main` с типом ошибки `Box<dyn Error>` разрешено, так как позволяет вернуть любое значение `Err` раньше времени. Даже если тело этой функции `main` будет возвращать только ошибки типа `std::io::Error`, указав `Box<dyn Error>`, эта сигнатура останется корректной, даже если в тело `main` будет добавлен код, возвращающий другие ошибки.
+Тип `Box<dyn Error>` является типаж-объектом, о котором мы поговорим в разделе [«Использование типаж-объектов для абстрагирования общего поведения»] главы 18. Пока можно считать, что `Box<dyn Error>` означает «любой вид ошибки». Использование `?` для `Result` в функции `main` с типом ошибки `Box<dyn Error>` разрешено, поскольку допускает досрочный возврат любого значения `Err`. Даже если тело этой функции сейчас возвращает только ошибки `std::io::Error`, сигнатура останется корректной после добавления операций с другими типами ошибок.
 
 Когда `main` функция возвращает `Result<(), E>`, исполняемый файл завершится со значением `0`, если `main` вернёт `Ok(())`, и выйдет с ненулевым значением, если `main` вернёт значение `Err`. Исполняемые файлы, написанные на C, при выходе возвращают целые числа: успешно завершённые программы возвращают целое число `0`, а программы с ошибкой возвращают целое число, отличное от `0`. Rust также возвращает целые числа из исполняемых файлов, чтобы быть совместимым с этим соглашением.
 
@@ -438,5 +435,5 @@ fn main() -> Result<(), Box<dyn Error>> {
 Теперь, когда мы обсудили детали вызова `panic!` или возврата `Result`, давайте вернёмся к тому, как решить, какой из случаев подходит для какой ситуации.
 
 
-["Использование трейт-объектов, допускающих значения разных типов"]: /RustTranslate/book/18-trait-objects/#using-trait-objects-that-allow-for-values-of-different-types
+[«Использование типаж-объектов для абстрагирования общего поведения»]: /RustTranslate/book/18-trait-objects/#using-trait-objects-to-abstract-over-shared-behavior
 [трейт `std::process::Termination`]: https://doc.rust-lang.org/std/process/trait.Termination.html

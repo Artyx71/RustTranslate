@@ -57,6 +57,10 @@ REVIEWED_SOURCES = {
     "ch08-01-vectors.md",
     "ch08-02-strings.md",
     "ch08-03-hash-maps.md",
+    "ch09-00-error-handling.md",
+    "ch09-01-unrecoverable-errors-with-panic.md",
+    "ch09-02-recoverable-errors-with-result.md",
+    "ch09-03-to-panic-or-not-to-panic.md",
 }
 
 APPENDIX_TITLES_RU = {

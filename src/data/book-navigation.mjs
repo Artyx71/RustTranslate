@@ -201,11 +201,11 @@ export const bookSidebar = [
         "slug": "book/09-unrecoverable-errors-with-panic"
       },
       {
-        "label": "9.2. Исправимые ошибки с Result",
+        "label": "9.2. Восстановимые ошибки с Result",
         "slug": "book/09-recoverable-errors-with-result"
       },
       {
-        "label": "9.3. panic! или не panic!",
+        "label": "9.3. Вызывать panic! или нет",
         "slug": "book/09-to-panic-or-not-to-panic"
       }
     ]

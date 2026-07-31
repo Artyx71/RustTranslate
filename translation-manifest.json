@@ -186,22 +186,22 @@
     "src/content/docs/book/09-error-handling.md": {
       "source": "ch09-00-error-handling.md",
       "sha256": "8c5d97ecf63d50fcb053197176dc31544d19add7df3c60e61791b95659890733",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/09-unrecoverable-errors-with-panic.md": {
       "source": "ch09-01-unrecoverable-errors-with-panic.md",
       "sha256": "edce46b44eee961106ca49be8b1ce306e400c767304e9005b8763c141a444d1d",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/09-recoverable-errors-with-result.md": {
       "source": "ch09-02-recoverable-errors-with-result.md",
       "sha256": "dab3e88d324cdde74cf96356c58a423747a5735ac6848d8d4592dc7c13637c62",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/09-to-panic-or-not-to-panic.md": {
       "source": "ch09-03-to-panic-or-not-to-panic.md",
       "sha256": "a3f14104d56462a27c3d2b3a0cdb19eb7aaa4176ad1d80b82b0d6d667304d54e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/10-generics.md": {
       "source": "ch10-00-generics.md",
