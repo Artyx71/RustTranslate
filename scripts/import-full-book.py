@@ -35,6 +35,10 @@ REVIEWED_SOURCES = {
     "ch03-03-how-functions-work.md",
     "ch03-04-comments.md",
     "ch03-05-control-flow.md",
+    "ch04-00-understanding-ownership.md",
+    "ch04-01-what-is-ownership.md",
+    "ch04-02-references-and-borrowing.md",
+    "ch04-03-slices.md",
 }
 
 APPENDIX_TITLES_RU = {

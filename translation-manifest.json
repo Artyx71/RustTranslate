@@ -76,22 +76,22 @@
     "src/content/docs/book/04-understanding-ownership.md": {
       "source": "ch04-00-understanding-ownership.md",
       "sha256": "c928725db99b50317a78423e90e790868e7efa4ffb87c62062b71ad6f3b5e59f",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/04-what-is-ownership.md": {
       "source": "ch04-01-what-is-ownership.md",
       "sha256": "873724c6862ad0cc447becf0e818eb39a324c5d4bfa26ef721286aae1941c0ba",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/04-references-and-borrowing.md": {
       "source": "ch04-02-references-and-borrowing.md",
       "sha256": "7d983eec6235630df6e85c7a5b4cfbdfc7c380c780f60774df65ba2fa1d05ca4",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/04-slices.md": {
       "source": "ch04-03-slices.md",
       "sha256": "fb0ac90f3652f4096624bc008f2a5ade603ed1d7af078281cec7a88da66e82bb",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/05-structs.md": {
       "source": "ch05-00-structs.md",

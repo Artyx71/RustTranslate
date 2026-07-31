@@ -77,7 +77,7 @@ export const bookSidebar = [
     ]
   },
   {
-    "label": "4. Понимание Владения",
+    "label": "4. Понимание владения",
     "items": [
       {
         "label": "Обзор раздела",
@@ -92,7 +92,7 @@ export const bookSidebar = [
         "slug": "book/04-references-and-borrowing"
       },
       {
-        "label": "4.3. Тип срезы",
+        "label": "4.3. Тип срез",
         "slug": "book/04-slices"
       }
     ]
