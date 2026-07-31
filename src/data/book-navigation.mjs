@@ -392,7 +392,7 @@ export const bookSidebar = [
         "slug": "book/16-shared-state"
       },
       {
-        "label": "16.4. Расширенная многопоточность с помощью типажей Sync и Send",
+        "label": "16.4. Расширяемая многопоточность с Send и Sync",
         "slug": "book/16-extensible-concurrency-sync-and-send"
       }
     ]

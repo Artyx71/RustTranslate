@@ -371,27 +371,27 @@
     "src/content/docs/book/16-concurrency.md": {
       "source": "ch16-00-concurrency.md",
       "sha256": "0101c582d4410d0136c4ef46195c3fa382438dc1a667cbe5d754605e2aa89fb2",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/16-threads.md": {
       "source": "ch16-01-threads.md",
       "sha256": "84d2e46991bce433f8d50c29479e36fd0c7f62e735758c8a096ab4e1ebe58fe7",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/16-message-passing.md": {
       "source": "ch16-02-message-passing.md",
       "sha256": "883ed745d87151fa820cd337420a24f59cf8391d4ce87d2ee22af3bd278e05d1",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/16-shared-state.md": {
       "source": "ch16-03-shared-state.md",
       "sha256": "9aa8adf23ccf6ceaf7586b9aac35c30769bd13ebfbb8950a185d9b136104f10b",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/16-extensible-concurrency-sync-and-send.md": {
       "source": "ch16-04-extensible-concurrency-sync-and-send.md",
       "sha256": "0f8675202aba9f931af209bb9a4cce659af4686719ba54e9c9904ac6fd8264f4",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/17-async-await.md": {
       "source": "ch17-00-async-await.md",

@@ -94,6 +94,11 @@ REVIEWED_SOURCES = {
     "ch15-04-rc.md",
     "ch15-05-interior-mutability.md",
     "ch15-06-reference-cycles.md",
+    "ch16-00-concurrency.md",
+    "ch16-01-threads.md",
+    "ch16-02-message-passing.md",
+    "ch16-03-shared-state.md",
+    "ch16-04-extensible-concurrency-sync-and-send.md",
 }
 
 APPENDIX_TITLES_RU = {
