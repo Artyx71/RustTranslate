@@ -398,34 +398,34 @@ export const bookSidebar = [
     ]
   },
   {
-    "label": "17. Основы асинхронного программирования: Async, Await, Futures и Streams",
+    "label": "17. Основы асинхронного программирования: async, await, фьючерсы и потоки",
     "items": [
       {
         "label": "Обзор раздела",
         "slug": "book/17-async-await"
       },
       {
-        "label": "17.1. Фьючерсы и синтаксис Async",
+        "label": "17.1. Фьючерсы и синтаксис async",
         "slug": "book/17-futures-and-syntax"
       },
       {
-        "label": "17.2. Использование параллели с Async",
+        "label": "17.2. Конкурентность с помощью async",
         "slug": "book/17-concurrency-with-async"
       },
       {
-        "label": "17.3. Working With Any Number of Futures",
+        "label": "17.3. Управление выполнением фьючерсов",
         "slug": "book/17-more-futures"
       },
       {
-        "label": "17.4. Оригинальное название: Futures in Sequence",
+        "label": "17.4. Потоки данных: последовательности фьючерсов",
         "slug": "book/17-streams"
       },
       {
-        "label": "17.5. Более пристальный взгляд на типажи Async",
+        "label": "17.5. Подробнее о типажах асинхронного Rust",
         "slug": "book/17-traits-for-async"
       },
       {
-        "label": "17.6. Объединяя все это вместе: фьючерс, задачи и нити",
+        "label": "17.6. Собираем всё вместе: фьючерсы, задачи и потоки",
         "slug": "book/17-futures-tasks-threads"
       }
     ]

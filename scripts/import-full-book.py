@@ -99,6 +99,13 @@ REVIEWED_SOURCES = {
     "ch16-02-message-passing.md",
     "ch16-03-shared-state.md",
     "ch16-04-extensible-concurrency-sync-and-send.md",
+    "ch17-00-async-await.md",
+    "ch17-01-futures-and-syntax.md",
+    "ch17-02-concurrency-with-async.md",
+    "ch17-03-more-futures.md",
+    "ch17-04-streams.md",
+    "ch17-05-traits-for-async.md",
+    "ch17-06-futures-tasks-threads.md",
 }
 
 APPENDIX_TITLES_RU = {

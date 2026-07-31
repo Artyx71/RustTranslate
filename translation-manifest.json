@@ -396,37 +396,37 @@
     "src/content/docs/book/17-async-await.md": {
       "source": "ch17-00-async-await.md",
       "sha256": "f9cd7f4b2e03b4be88231c9dd2d6d0e10a4b770dc4f3033cf3e33a6e6a69550e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/17-futures-and-syntax.md": {
       "source": "ch17-01-futures-and-syntax.md",
       "sha256": "dff0af8b0374b505748ded80c3f7656742a8d3a219a6e276ce69478e82f06633",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/17-concurrency-with-async.md": {
       "source": "ch17-02-concurrency-with-async.md",
       "sha256": "c839d2eb1a7051a3719a948f4aa972577bd6e3def82e08c6d903931dcb29cad5",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/17-more-futures.md": {
       "source": "ch17-03-more-futures.md",
       "sha256": "f9ab52571b5926c51076018f6b0657f75e6b14d40afac769bf79f883ec12ec4d",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/17-streams.md": {
       "source": "ch17-04-streams.md",
       "sha256": "b494f9019a1e9a79992db4c056377995227764d2822bb8cd0f86d51ce4a08655",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/17-traits-for-async.md": {
       "source": "ch17-05-traits-for-async.md",
       "sha256": "be42c58afa827ff8212031e08903faa4a1730116331d86b72d3d73b2ebe80ec8",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/17-futures-tasks-threads.md": {
       "source": "ch17-06-futures-tasks-threads.md",
       "sha256": "1d6018f020d01dc2f9d460765e995e587025029ef66c41a64b98dd61926b74cd",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/18-oop.md": {
       "source": "ch18-00-oop.md",
