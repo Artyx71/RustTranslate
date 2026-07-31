@@ -41,7 +41,7 @@
     "src/content/docs/book/02-guessing-game-tutorial.md": {
       "source": "ch02-00-guessing-game-tutorial.md",
       "sha256": "bf8769bd079c4b6ae75183f6e22a6b33ed82fdac17cdec52377edae56ab291f0",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/03-common-programming-concepts.md": {
       "source": "ch03-00-common-programming-concepts.md",

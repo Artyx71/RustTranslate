@@ -28,6 +28,7 @@ REVIEWED_SOURCES = {
     "ch01-01-installation.md",
     "ch01-02-hello-world.md",
     "ch01-03-hello-cargo.md",
+    "ch02-00-guessing-game-tutorial.md",
 }
 
 APPENDIX_TITLES_RU = {
@@ -651,11 +652,9 @@ def add_source_anchors(text: str, official_text: str) -> str:
         for index, line in enumerate(lines)
         if re.match(r"^#{2,6}\s+", line)
     ]
-    insertions: dict[int, list[str]] = {0: [aliases[0]]}
-    for alias, line_index in zip(aliases[1:], translated_heading_indexes):
+    insertions: dict[int, list[str]] = {}
+    for alias, line_index in zip(aliases, translated_heading_indexes):
         insertions.setdefault(line_index, []).append(alias)
-    if len(aliases) - 1 > len(translated_heading_indexes):
-        insertions[0].extend(aliases[1 + len(translated_heading_indexes) :])
 
     output: list[str] = []
     for index, line in enumerate(lines):
@@ -950,7 +949,7 @@ def main() -> int:
     manifest = {
         "upstream": "https://github.com/rust-lang/book",
         "sourceCommit": args.source_commit,
-        "checkedAt": "2026-07-30",
+        "checkedAt": "2026-07-31",
         "pages": manifest_pages,
     }
     (project / "translation-manifest.json").write_text(
