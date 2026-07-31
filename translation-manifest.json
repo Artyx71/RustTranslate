@@ -96,22 +96,22 @@
     "src/content/docs/book/05-structs.md": {
       "source": "ch05-00-structs.md",
       "sha256": "f868f22d0149966b0d0b7191ce20318bf12981275cb0e393dbcd52caaab8b173",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/05-defining-structs.md": {
       "source": "ch05-01-defining-structs.md",
       "sha256": "344424e680093f9fd0291e895cd1002c5645a769d3b928de541d78148b93caa7",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/05-example-structs.md": {
       "source": "ch05-02-example-structs.md",
       "sha256": "bebb0dfbd5dd94bfcd19f9d2f6216fcac10a9b168eef6a07a1d753ae85512557",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/05-method-syntax.md": {
       "source": "ch05-03-method-syntax.md",
       "sha256": "7c99bde44d1cb2735239a441e1898be4cfd4b21ef6862978640491903624d06a",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/06-enums.md": {
       "source": "ch06-00-enums.md",

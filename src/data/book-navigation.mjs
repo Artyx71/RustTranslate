@@ -113,7 +113,7 @@ export const bookSidebar = [
         "slug": "book/05-example-structs"
       },
       {
-        "label": "5.3. Синтаксис метода",
+        "label": "5.3. Методы",
         "slug": "book/05-method-syntax"
       }
     ]
