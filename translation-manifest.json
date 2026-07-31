@@ -431,22 +431,22 @@
     "src/content/docs/book/18-oop.md": {
       "source": "ch18-00-oop.md",
       "sha256": "422a0ab9c4e755eb30c3b057632d51cd76ee3b4983239bc215ae65e9a2d850c7",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/18-what-is-oo.md": {
       "source": "ch18-01-what-is-oo.md",
       "sha256": "09efdf84fb2fd7197a221e8bdd8df24fb7b0a25468b2c84a01a9d71e537f6526",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/18-trait-objects.md": {
       "source": "ch18-02-trait-objects.md",
       "sha256": "be159095c388554e8bdd41791f73f86cb4ecad440ee78f6226bbf556bff865ba",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/18-oo-design-patterns.md": {
       "source": "ch18-03-oo-design-patterns.md",
       "sha256": "2f87e2bda9a748c973642b0c7f9ded2ac0467059a708aecabe7bd11e08eb305a",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/19-patterns.md": {
       "source": "ch19-00-patterns.md",

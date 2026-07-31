@@ -106,6 +106,10 @@ REVIEWED_SOURCES = {
     "ch17-04-streams.md",
     "ch17-05-traits-for-async.md",
     "ch17-06-futures-tasks-threads.md",
+    "ch18-00-oop.md",
+    "ch18-01-what-is-oo.md",
+    "ch18-02-trait-objects.md",
+    "ch18-03-oo-design-patterns.md",
 }
 
 APPENDIX_TITLES_RU = {
