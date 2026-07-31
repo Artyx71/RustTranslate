@@ -226,22 +226,22 @@
     "src/content/docs/book/11-testing.md": {
       "source": "ch11-00-testing.md",
       "sha256": "c65a2080c43a9f3d83a351779e059c6203b2c48285835c9fd277f7465fbd5192",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/11-writing-tests.md": {
       "source": "ch11-01-writing-tests.md",
       "sha256": "03cec10df505d25d37717447f906d392506c18f4af1ba7ef9cc32f05cfc15359",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/11-running-tests.md": {
       "source": "ch11-02-running-tests.md",
       "sha256": "4c2cbb5c746e0c91c91d40b178025135bf126175c957110f0fa4368613388960",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/11-test-organization.md": {
       "source": "ch11-03-test-organization.md",
       "sha256": "b6131ddfce33ee37534fde3116a1bc7dd191747a645e2a0272faf7c18a9f8942",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/12-an-io-project.md": {
       "source": "ch12-00-an-io-project.md",

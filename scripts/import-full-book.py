@@ -65,6 +65,10 @@ REVIEWED_SOURCES = {
     "ch10-01-syntax.md",
     "ch10-02-traits.md",
     "ch10-03-lifetime-syntax.md",
+    "ch11-00-testing.md",
+    "ch11-01-writing-tests.md",
+    "ch11-02-running-tests.md",
+    "ch11-03-test-organization.md",
 }
 
 APPENDIX_TITLES_RU = {
