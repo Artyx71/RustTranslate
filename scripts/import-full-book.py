@@ -81,6 +81,12 @@ REVIEWED_SOURCES = {
     "ch13-02-iterators.md",
     "ch13-03-improving-our-io-project.md",
     "ch13-04-performance.md",
+    "ch14-00-more-about-cargo.md",
+    "ch14-01-release-profiles.md",
+    "ch14-02-publishing-to-crates-io.md",
+    "ch14-03-cargo-workspaces.md",
+    "ch14-04-installing-binaries.md",
+    "ch14-05-extending-cargo.md",
 }
 
 APPENDIX_TITLES_RU = {

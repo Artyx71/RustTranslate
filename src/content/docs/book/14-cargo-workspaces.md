@@ -1,25 +1,20 @@
 ---
 title: "Рабочие пространства Cargo"
-description: "Черновой русский перевод раздела «Рабочие пространства Cargo» официальной книги по Rust."
+description: "Проверенный русский перевод раздела о рабочих пространствах Cargo."
 sourceFile: ch14-03-cargo-workspaces.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="cargo-workspaces" class="source-anchor"></a>
 
@@ -36,16 +31,13 @@ $ mkdir add
 $ cd add
 ```
 
-Далее в каталоге *add* мы создадим файл *Cargo.toml*, который будет определять конфигурацию всего рабочего окружения. В этом файле не будет секции `[package]`. Вместо этого он будет начинаться с секции `[workspace]`, которая позволит нам добавить модули в рабочее пространство, указав путь к пакету с нашим бинарным крейтом; в данном случае этот путь - *adder*:
+Далее в каталоге *add* создадим файл *Cargo.toml*, определяющий всё рабочее пространство. В нём не будет раздела `[package]`: файл начнётся с `[workspace]`. Сразу выберем актуальную версию алгоритма разрешения зависимостей Cargo, задав `resolver = "3"`:
 
 <span class="filename">Файл: Cargo.toml</span>
 
 ```toml
 [workspace]
-
-members = [
-    "adder",
-]
+resolver = "3"
 ```
 
 Затем мы создадим исполняемый крейт `adder`, запустив команду `cargo new` в каталоге *add*:
@@ -60,6 +52,15 @@ copy output below
 ```console
 $ cargo new adder
      Created binary (application) `adder` package
+      Adding `adder` as member of workspace at `file:///projects/add`
+```
+
+Команда `cargo new`, запущенная внутри рабочего пространства, автоматически добавляет созданный пакет в список `members` корневого *Cargo.toml*:
+
+```toml
+[workspace]
+resolver = "3"
+members = ["adder"]
 ```
 
 На этом этапе мы можем создать рабочее пространство, запустив  команду `cargo build`. Файлы в каталоге *add* должны выглядеть следующим образом:
@@ -80,17 +81,7 @@ $ cargo new adder
 
 ### Добавление второго крейта в рабочее пространство
 
-Далее давайте создадим ещё одного участника пакета в рабочей области и назовём его `add_one`. Внесите изменения в *Cargo.toml* верхнего уровня так, чтобы указать путь *add_one* в списке `members`:
-
-<span class="filename">Файл: Cargo.toml</span>
-
-```toml
-[workspace]
-resolver = "3"
-members = ["adder", "add_one"]
-```
-
-Затем сгенерируйте новый крейт библиотеки с именем `add_one`:
+Теперь создадим второй пакет рабочего пространства — библиотечный крейт `add_one`:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-02-add-one/add
@@ -102,6 +93,15 @@ copy output below
 ```console
 $ cargo new add_one --lib
      Created library `add_one` package
+      Adding `add_one` as member of workspace at `file:///projects/add`
+```
+
+После этого корневой *Cargo.toml* содержит оба пути:
+
+```toml
+[workspace]
+resolver = "3"
+members = ["adder", "add_one"]
 ```
 
 Ваш каталог *add* должен теперь иметь следующие каталоги и файлы:
@@ -187,8 +187,9 @@ Hello, world! 10 plus one is 11!
 Запуск кода из *adder/src/main.rs*, который зависит от `add_one`.
 
 <a id="depending-on-an-external-package" class="source-anchor"></a>
+<a id="depending-on-an-external-package-in-a-workspace" class="compat-anchor"></a>
 
-#### Зависимость от внешних крейтов в рабочем пространстве
+### Зависимость от внешнего пакета
 
 Обратите внимание, что рабочая область имеет один единственный файл *Cargo.lock* на верхнем уровне, а не содержит *Cargo.lock* в каталоге каждого крейта. Это гарантирует, что все крейты используют одну и ту же версию всех зависимостей. Если мы добавим пакет `rand` в файлы *adder/Cargo.toml* и *add_one/Cargo.toml*, Cargo сведёт их оба к одной версии `rand` и запишет её в один *Cargo.lock*. Если заставить все крейты в рабочей области использовать одни и те же зависимости, то это будет означать, что крейты всегда будут совместимы друг с другом. Давайте добавим крейт `rand` в раздел `[dependencies]` в файле *add_one/Cargo.toml*, чтобы мы могли использовать крейт `rand` в крейте `add_one`:
 
@@ -216,9 +217,9 @@ copy output below; the output updating script doesn't handle subdirectories in p
 ```console
 $ cargo build
     Updating crates.io index
-  Downloaded rand v0.8.5
+  Downloaded rand v0.10.1
    --snip--
-   Compiling rand v0.8.5
+   Compiling rand v0.10.1
    Compiling add_one v0.1.0 (file:///projects/add/add_one)
 warning: unused import: `rand`
  --> add_one/src/lib.rs:1:5
@@ -226,7 +227,7 @@ warning: unused import: `rand`
 1 | use rand;
   |     ^^^^
   |
-  = note: `#[warn(unused_imports)]` on by default
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: `add_one` (lib) generated 1 warning
    Compiling adder v0.1.0 (file:///projects/add/adder)
@@ -252,11 +253,11 @@ error[E0432]: unresolved import `rand`
   |     ^^^^ no external crate `rand`
 ```
 
-Чтобы исправить это, отредактируйте файл *Cargo.toml* для пакета `adder` и укажите, что `rand` также является его зависимостью. При сборке пакета `adder` `rand` будет добавлен в список зависимостей для `adder` в *Cargo.lock*, но никаких дополнительных копий `rand` загружено не будет. Cargo позаботился о том, чтобы все крейты во всех пакетах рабочей области, использующих пакет `rand`, использовали одну и ту же версию, экономя нам место и гарантируя, что все крейты в рабочей области будут совместимы друг с другом.
+Чтобы исправить это, добавьте `rand` в *Cargo.toml* пакета `adder`. Новая зависимость появится в *Cargo.lock*, но дополнительная копия совместимой версии загружена не будет. Cargo стремится выбрать одну версию зависимости для всех пакетов рабочего пространства, если их требования совместимы. Если же требования несовместимы, он разрешит несколько версий, по возможности сводя их число к минимуму.
 
 <a id="adding-a-test-to-a-workspace" class="source-anchor"></a>
 
-#### Добавление теста в рабочее пространство
+### Добавление теста в рабочее пространство
 
 В качестве ещё одного улучшения давайте добавим тест функции `add_one::add_one` в `add_one`:
 

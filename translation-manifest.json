@@ -306,32 +306,32 @@
     "src/content/docs/book/14-more-about-cargo.md": {
       "source": "ch14-00-more-about-cargo.md",
       "sha256": "b65b3d97000dff979a58e111dcdab150284674c21b73d16a7d0745578be243fd",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/14-release-profiles.md": {
       "source": "ch14-01-release-profiles.md",
       "sha256": "89c703f79284a38445f136feede175a251d0161b1c0efb3d49aa84344af04bf0",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/14-publishing-to-crates-io.md": {
       "source": "ch14-02-publishing-to-crates-io.md",
       "sha256": "dc30b41f9c5d8c5ae3ff2e13d193a7466709483e90ca8d4939b663e39c450a79",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/14-cargo-workspaces.md": {
       "source": "ch14-03-cargo-workspaces.md",
       "sha256": "309df855d8cc7aeb6481ec604b2043992db9de371f4b0fb34fd52412cce72fcd",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/14-installing-binaries.md": {
       "source": "ch14-04-installing-binaries.md",
       "sha256": "5e9d6e61baa315b97a51080bd2dd96acd69690c280e6cb9bc13b4e6b6af82b15",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/14-extending-cargo.md": {
       "source": "ch14-05-extending-cargo.md",
       "sha256": "1a18d238852672a56de0b521226c4a6ef21946f0a3d6bec7f0ffb11794a4232e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/15-smart-pointers.md": {
       "source": "ch15-00-smart-pointers.md",
