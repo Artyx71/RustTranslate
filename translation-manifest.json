@@ -46,32 +46,32 @@
     "src/content/docs/book/03-common-programming-concepts.md": {
       "source": "ch03-00-common-programming-concepts.md",
       "sha256": "577cfc9c38aef8a921625806872f74d15d26e6457e3f7249665ea7afef29e014",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/03-variables-and-mutability.md": {
       "source": "ch03-01-variables-and-mutability.md",
       "sha256": "f8e3bd09891f35846d61ec183508fcd4e88ef3450da1107cb6749eeddc815f60",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/03-data-types.md": {
       "source": "ch03-02-data-types.md",
       "sha256": "edd88c0a5be94e0b804d01121bab8d70f6732d75bfc988052d855e8b44920a90",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/03-how-functions-work.md": {
       "source": "ch03-03-how-functions-work.md",
       "sha256": "e7e7b8a143345a7deaf64163ea8a728526fe6d6af6e42f3a5191cd682ae0f268",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/03-comments.md": {
       "source": "ch03-04-comments.md",
       "sha256": "82b0aac1db631041ec36dc64c6eb115c2a34e0deb062464ee0ed86203b044372",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/03-control-flow.md": {
       "source": "ch03-05-control-flow.md",
       "sha256": "dcf589530b27653579874f189bf572600a3061712964f525a06844642a2defb6",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/04-understanding-ownership.md": {
       "source": "ch04-00-understanding-ownership.md",

@@ -29,6 +29,12 @@ REVIEWED_SOURCES = {
     "ch01-02-hello-world.md",
     "ch01-03-hello-cargo.md",
     "ch02-00-guessing-game-tutorial.md",
+    "ch03-00-common-programming-concepts.md",
+    "ch03-01-variables-and-mutability.md",
+    "ch03-02-data-types.md",
+    "ch03-03-how-functions-work.md",
+    "ch03-04-comments.md",
+    "ch03-05-control-flow.md",
 }
 
 APPENDIX_TITLES_RU = {
@@ -652,8 +658,15 @@ def add_source_anchors(text: str, official_text: str) -> str:
         for index, line in enumerate(lines)
         if re.match(r"^#{2,6}\s+", line)
     ]
-    insertions: dict[int, list[str]] = {}
-    for alias, line_index in zip(aliases, translated_heading_indexes):
+    source_has_h1 = re.search(r"^#\s+", official_text, re.MULTILINE) is not None
+    if source_has_h1:
+        page_aliases = aliases
+        insertions: dict[int, list[str]] = {}
+    else:
+        page_aliases = aliases[1:]
+        insertions = {0: [aliases[0]]}
+
+    for alias, line_index in zip(page_aliases, translated_heading_indexes):
         insertions.setdefault(line_index, []).append(alias)
 
     output: list[str] = []

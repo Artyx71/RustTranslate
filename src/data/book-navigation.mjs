@@ -59,7 +59,7 @@ export const bookSidebar = [
         "slug": "book/03-variables-and-mutability"
       },
       {
-        "label": "3.2. Типы Данных",
+        "label": "3.2. Типы данных",
         "slug": "book/03-data-types"
       },
       {
