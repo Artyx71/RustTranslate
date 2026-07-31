@@ -53,6 +53,10 @@ REVIEWED_SOURCES = {
     "ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
     "ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
     "ch07-05-separating-modules-into-different-files.md",
+    "ch08-00-common-collections.md",
+    "ch08-01-vectors.md",
+    "ch08-02-strings.md",
+    "ch08-03-hash-maps.md",
 }
 
 APPENDIX_TITLES_RU = {

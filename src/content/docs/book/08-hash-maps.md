@@ -1,25 +1,20 @@
 ---
 title: "Хранение ключей со связанными значениями в HashMap"
-description: "Черновой русский перевод раздела «Хранение ключей со связанными значениями в HashMap» официальной книги по Rust."
+description: "Создание, владение и обновление хеш-карт HashMap<K, V> в Rust."
 sourceFile: ch08-03-hash-maps.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: сверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: сверено с актуальным оригиналом</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="storing-keys-with-associated-values-in-hash-maps" class="source-anchor"></a>
 
@@ -52,7 +47,7 @@ sidebar:
 
 <a id="accessing-values-in-a-hash-map" class="source-anchor"></a>
 
-### Доступ к данным в HashMap<a name="accessing-values-in-a-hash-map"></a>
+### Доступ к значениям хеш-карты
 
 Мы можем получить значение из HashMap по ключу, с помощью метода `get`, как показано в листинге 8-21.
 
@@ -96,7 +91,9 @@ Blue: 10
 
 <a id="managing-ownership-in-hash-maps" class="source-anchor"></a>
 
-### Хеш-карты и владение
+<a id="hash-maps-and-ownership" class="compat-anchor"></a>
+
+### Управление владением в хеш-картах
 
 Для типов, которые реализуют типаж `Copy`, например `i32`, значения копируются в HashMap. Для значений со владением, таких как `String`, значения  будут перемещены в хеш-карту и она станет владельцем этих значений, как показано в листинге 8-22.
 
@@ -149,7 +146,7 @@ Blue: 10
 
 <!-- Old headings. Do not remove or links may break. -->
 
-<a id="only-inserting-a-value-if-the-key-has-no-value"></a>
+<a id="only-inserting-a-value-if-the-key-has-no-value" class="compat-anchor"></a>
 
 <a id="adding-a-key-and-value-only-if-a-key-isnt-present" class="source-anchor"></a>
 

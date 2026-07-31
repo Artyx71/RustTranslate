@@ -166,22 +166,22 @@
     "src/content/docs/book/08-common-collections.md": {
       "source": "ch08-00-common-collections.md",
       "sha256": "0226216f7782e55712c8c583b06280c38483c093b9b4ef501b1c95f09eb2514a",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/08-vectors.md": {
       "source": "ch08-01-vectors.md",
       "sha256": "8ded9a736f59d44aa6dc9c9121b503db8ef1d3e2eae8db5be83c04180e3d618f",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/08-strings.md": {
       "source": "ch08-02-strings.md",
       "sha256": "c69284d04088681b53c2fd05bc87219f122414aa639d9ea68f8e2d35c7b4b2c4",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/08-hash-maps.md": {
       "source": "ch08-03-hash-maps.md",
       "sha256": "2588825afb8c1fa18a4ab8b4b5ba6c49976fbda23e25d304ab916576c41b63d8",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/09-error-handling.md": {
       "source": "ch09-00-error-handling.md",
