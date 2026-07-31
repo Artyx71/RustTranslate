@@ -459,7 +459,7 @@ export const bookSidebar = [
         "slug": "book/19-patterns"
       },
       {
-        "label": "19.1. Все случаи, где могут быть использованы шаблоны",
+        "label": "19.1. Все места, где можно использовать шаблоны",
         "slug": "book/19-all-the-places-for-patterns"
       },
       {

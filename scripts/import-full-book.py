@@ -110,6 +110,10 @@ REVIEWED_SOURCES = {
     "ch18-01-what-is-oo.md",
     "ch18-02-trait-objects.md",
     "ch18-03-oo-design-patterns.md",
+    "ch19-00-patterns.md",
+    "ch19-01-all-the-places-for-patterns.md",
+    "ch19-02-refutability.md",
+    "ch19-03-pattern-syntax.md",
 }
 
 APPENDIX_TITLES_RU = {

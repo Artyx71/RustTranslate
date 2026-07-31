@@ -451,22 +451,22 @@
     "src/content/docs/book/19-patterns.md": {
       "source": "ch19-00-patterns.md",
       "sha256": "6fcb23c2cc53ff1a4ea10ae3ba914a75678fa6b3cfc56645b22b1893b4fabb6d",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/19-all-the-places-for-patterns.md": {
       "source": "ch19-01-all-the-places-for-patterns.md",
       "sha256": "6d7fcf955b94ce6424d13e912688b6ba4536fb9c2cb7c5d08b8384f44d090921",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/19-refutability.md": {
       "source": "ch19-02-refutability.md",
       "sha256": "815644eaa08948e0adb23fe62c64d1359cd1f6eddbb923af294f7028f5b9e5e2",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/19-pattern-syntax.md": {
       "source": "ch19-03-pattern-syntax.md",
       "sha256": "cc8b098538391d5e5f28e66c126209262e9aaf55d12f99056950be043d748679",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/20-advanced-features.md": {
       "source": "ch20-00-advanced-features.md",
