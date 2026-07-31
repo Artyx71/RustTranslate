@@ -69,6 +69,13 @@ REVIEWED_SOURCES = {
     "ch11-01-writing-tests.md",
     "ch11-02-running-tests.md",
     "ch11-03-test-organization.md",
+    "ch12-00-an-io-project.md",
+    "ch12-01-accepting-command-line-arguments.md",
+    "ch12-02-reading-a-file.md",
+    "ch12-03-improving-error-handling-and-modularity.md",
+    "ch12-04-testing-the-librarys-functionality.md",
+    "ch12-05-working-with-environment-variables.md",
+    "ch12-06-writing-to-stderr-instead-of-stdout.md",
 }
 
 APPENDIX_TITLES_RU = {

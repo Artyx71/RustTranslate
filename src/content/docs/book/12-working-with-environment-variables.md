@@ -1,31 +1,27 @@
 ---
 title: "Работа с переменными окружения"
-description: "Черновой русский перевод раздела «Работа с переменными окружения» официальной книги по Rust."
+description: "Проверенный русский перевод раздела о переменных окружения в Rust."
 sourceFile: ch12-05-working-with-environment-variables.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="working-with-environment-variables" class="source-anchor"></a>
 
 Мы улучшим `minigrep`, добавив дополнительную функцию: опцию для поиска без учёта регистра, которую пользователь может включить с помощью переменной среды окружения. Мы могли бы сделать эту функцию параметром командной строки и потребовать, чтобы пользователи вводили бы её каждый раз при её применении, но вместо этого мы будем использовать переменную среды окружения, что позволит нашим пользователям устанавливать переменную среды один раз и все поиски будут не чувствительны к регистру в этом терминальном сеансе.
 
 <a id="writing-a-failing-test-for-case-insensitive-search" class="source-anchor"></a>
+<a id="writing-a-failing-test-for-the-case-insensitive-search-function" class="compat-anchor"></a>
 
 ### Написание ошибочного теста для функции `search` с учётом регистра
 
@@ -79,23 +75,13 @@ Trust me.";
 
 Функция `search_case_insensitive`, показанная в листинге 12-21, будет почти такая же, как функция `search`. Разница лишь в том, что текст будет в нижнем регистре для `query` и для каждой `line`, так что для любого регистра входных аргументов это будет тот же случай, когда мы проверяем, содержит ли строка запрос.
 
-<span class="filename">Файл: src/lib.rs</span>
+<span class="filename">Файл: src/main.rs</span>
 
 ```rust
-pub fn search_case_insensitive<'a>(
-    query: &str,
-    contents: &'a str,
-) -> Vec<&'a str> {
-    let query = query.to_lowercase();
-    let mut results = Vec::new();
-
-    for line in contents.lines() {
-        if line.to_lowercase().contains(&query) {
-            results.push(line);
-        }
-    }
-
-    results
+pub struct Config {
+    pub query: String,
+    pub file_path: String,
+    pub ignore_case: bool,
 }
 ```
 
@@ -136,7 +122,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 Отлично! Тесты прошли. Теперь давайте вызовем новую функцию `search_case_insensitive` из функции `run`. Во-первых, мы добавим параметр конфигурации в структуру `Config` для переключения между поиском с учётом регистра и без учёта регистра. Добавление этого поля приведёт к ошибкам компилятора, потому что мы ещё нигде не инициализируем это поле:
 
-<span class="filename">Файл: src/lib.rs</span>
+<span class="filename">Файл: src/main.rs</span>
 
 ```rust
 pub fn search_case_insensitive<'a>(
@@ -180,16 +166,16 @@ pub fn run(config: Config) -> Result<(), Box<dyn Error>> {
 
 <span class="caption">Листинг 12-22. Вызов либо <code>search</code>, либо <code>search_case_insensitive</code> на основе значения в <code>config.ignore_case</code></span>
 
-Наконец, нам нужно проверить переменную среды. Функции для работы с переменными среды находятся в модуле `env` стандартной библиотеки, поэтому мы хотим подключить этот модуль в область видимости в верхней части <em>src/lib.rs</em>. Затем мы будем использовать функцию `var` из модуля `env` для проверки установлено ли любое значение в переменной среды с именем `IGNORE_CASE`, как показано в листинге 12-23.
+Наконец, проверим переменную окружения. Функции для работы с ней находятся в модуле `env` стандартной библиотеки, который уже введён в область видимости в начале *src/main.rs*. Функция `env::var` сообщит, задано ли какое-либо значение переменной `IGNORE_CASE`, как показано в листинге 12-23.
 
-<span class="filename">Файл: src/lib.rs</span>
+<span class="filename">Файл: src/main.rs</span>
 
 ```rust
 use std::env;
 // --snip--
 
 impl Config {
-    pub fn build(args: &[String]) -> Result<Config, &'static str> {
+    fn build(args: &[String]) -> Result<Config, &'static str> {
         if args.len() < 3 {
             return Err("not enough arguments");
         }

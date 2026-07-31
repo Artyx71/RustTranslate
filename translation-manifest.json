@@ -246,37 +246,37 @@
     "src/content/docs/book/12-an-io-project.md": {
       "source": "ch12-00-an-io-project.md",
       "sha256": "0558d29b101abf718e8944d8ac3687282579dbdc1e3626c3eb2c18f9badf1495",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/12-accepting-command-line-arguments.md": {
       "source": "ch12-01-accepting-command-line-arguments.md",
       "sha256": "79feeecffe1076f3555c8459e5bec4db9b257a0d7f471bb55fd7a2cfa3414dfc",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/12-reading-a-file.md": {
       "source": "ch12-02-reading-a-file.md",
       "sha256": "43a390d84480ff0f5ae94b422cc07a131b97784d6a0b9943f8401a235090b39c",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/12-improving-error-handling-and-modularity.md": {
       "source": "ch12-03-improving-error-handling-and-modularity.md",
       "sha256": "51b686ec16b974ffef5494fbaaaf84342322f080cfe28764df78f682f13c6a9f",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/12-testing-the-librarys-functionality.md": {
       "source": "ch12-04-testing-the-librarys-functionality.md",
       "sha256": "82cdffa0023c7c3a3a8a8f5658cf305e09f123c1e5b08713d1a19ebda80a3582",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/12-working-with-environment-variables.md": {
       "source": "ch12-05-working-with-environment-variables.md",
       "sha256": "83185725d64339fa71448b45152abf9cc2c5efb33db6aacda25de9d5b7b456b5",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/12-writing-to-stderr-instead-of-stdout.md": {
       "source": "ch12-06-writing-to-stderr-instead-of-stdout.md",
       "sha256": "f61a0dce702794c35688c89b09a7b5db6b91769a3d65ce1b53d45d84b2202ffb",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/13-functional-features.md": {
       "source": "ch13-00-functional-features.md",

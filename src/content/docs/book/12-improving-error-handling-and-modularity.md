@@ -1,25 +1,20 @@
 ---
 title: "Рефакторинг для улучшения модульности и обработки ошибок"
-description: "Черновой русский перевод раздела «Рефакторинг для улучшения модульности и обработки ошибок» официальной книги по Rust."
+description: "Проверенный русский перевод раздела о модульности и обработке ошибок в minigrep."
 sourceFile: ch12-03-improving-error-handling-and-modularity.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="refactoring-to-improve-modularity-and-error-handling" class="source-anchor"></a>
 
@@ -34,8 +29,9 @@ sidebar:
 Давайте решим эти четыре проблемы путём рефакторинга нашего проекта.
 
 <a id="separating-concerns-in-binary-projects" class="source-anchor"></a>
+<a id="separation-of-concerns-for-binary-projects" class="compat-anchor"></a>
 
-### <a name="separation-of-concerns-for-binary-projects"></a>Разделение ответственности для бинарных проектов
+### Разделение ответственности в бинарных проектах
 
 Организационная проблема распределения ответственности за выполнение нескольких задач функции `main`  является общей для многих бинарных проектов. В результате Rust сообщество разработало процесс для использования в качестве руководства по разделению ответственности бинарной программы, когда код в `main` начинает увеличиваться. Процесс имеет следующие шаги:
 
@@ -56,7 +52,7 @@ sidebar:
 
 #### Извлечение парсера аргументов
 
-Мы извлечём функциональность для разбора аргументов в функцию, которую вызовет `main` для подготовки к перемещению логики разбора командной строки в файл *src/lib.rs*. Листинг 12-5 показывает новый запуск `main`, который вызывает новую функцию `parse_config`, которую мы определим сначала в *src/main.rs.*
+Выделим разбор аргументов в отдельную функцию, которую будет вызывать `main`. В листинге 12-5 показано начало обновлённой `main` и новая функция `parse_config`, пока определённая в *src/main.rs*.
 
 <span class="filename">Файл: src/main.rs</span>
 
@@ -228,7 +224,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 <!-- Old headings. Do not remove or links may break. -->
 
-<a id="returning-a-result-from-new-instead-of-calling-panic"></a>
+<a id="returning-a-result-from-new-instead-of-calling-panic" class="compat-anchor"></a>
 
 <a id="returning-a-result-instead-of-calling-panic" class="source-anchor"></a>
 
@@ -265,7 +261,7 @@ impl Config {
 
 <!-- Old headings. Do not remove or links may break. -->
 
-<a id="calling-confignew-and-handling-errors"></a>
+<a id="calling-confignew-and-handling-errors" class="compat-anchor"></a>
 
 <a id="calling-configbuild-and-handling-errors" class="source-anchor"></a>
 
@@ -306,6 +302,7 @@ Problem parsing arguments: not enough arguments
 Замечательно! Этот вывод намного дружелюбнее для наших пользователей.
 
 <a id="extracting-logic-from-main" class="source-anchor"></a>
+<a id="extracting-logic-from-the-main-function" class="compat-anchor"></a>
 
 ### Извлечение логики из `main`
 
@@ -340,6 +337,7 @@ fn run(config: Config) {
 Функция `run` теперь содержит всю оставшуюся логику из `main`, начиная от чтения файла. Функция `run` принимает экземпляр `Config` как аргумент.
 
 <a id="returning-errors-from-run" class="source-anchor"></a>
+<a id="returning-errors-from-the-run-function" class="compat-anchor"></a>
 
 #### Возврат ошибок из функции `run`
 
@@ -365,7 +363,7 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
 
 Здесь мы сделали три значительных изменения. Во-первых, мы изменили тип возвращаемого значения функции `run` на `Result<(), Box<dyn Error>>` . Эта функция ранее возвращала тип `()` и мы сохраняли его как значение, возвращаемое в случае `Ok`.
 
-Для типа ошибки мы использовали *объект типаж* `Box<dyn Error>` (и вверху мы подключили тип `std::error::Error` в область видимости с помощью инструкции `use`). Мы рассмотрим типажи объектов в [главе 17]. Сейчас просто знайте, что `Box<dyn Error>` означает, что функция будет возвращать тип реализующий типаж `Error`, но не нужно указывать, какой именно будет тип возвращаемого значения. Это даёт возможность возвращать значения ошибок, которые могут быть разных типов в разных случаях. Ключевое слово `dyn` сокращение для слова «динамический».
+Для типа ошибки мы использовали *объект типажа* `Box<dyn Error>` (и вверху ввели `std::error::Error` в область видимости с помощью `use`). Объекты типажей рассматриваются в [главе 18]. Пока достаточно знать, что `Box<dyn Error>` позволяет функции возвращать значение любого типа, реализующего типаж `Error`, не называя конкретный тип. Поэтому в разных случаях можно возвращать ошибки разных типов. Ключевое слово `dyn` — сокращение от *dynamic* («динамический»).
 
 Во-вторых, мы убрали вызов `expect` в пользу использования оператора `?`, как мы обсудили в [главе 9]. Скорее, чем вызывать `panic!` в случае ошибки, оператор `?` вернёт значение ошибки из текущей функции для вызывающего, чтобы он её обработал.
 
@@ -440,42 +438,21 @@ fn main() {
 
 Наш проект `minigrep` пока выглядит хорошо! Теперь мы разделим файл *src/main.rs* и поместим некоторый код в файл *src/lib.rs*. Таким образом мы сможем его тестировать и чтобы в файле *src/main.rs* было меньшее количество функциональных обязанностей.
 
-Давайте перенесём весь код не относящийся к функции `main` из файла *src/main.rs* в новый файл *src/lib.rs*:
-
-- Определение функции `run`
-- Соответствующие инструкции `use`
-- Определение структуры `Config`
-- Определение функции `Config::build`
-
-Содержимое *src/lib.rs* должно иметь сигнатуры, показанные в листинге 12-13 (мы опустили тела функций для краткости). Обратите внимание, что код не будет компилироваться пока мы не изменим *src/main.rs* в листинге 12-14.
+Определим отвечающую за поиск текста функцию в *src/lib.rs*, а не в *src/main.rs*. Тогда её сможет вызывать не только бинарный файл `minigrep`, но и любой пользователь библиотечного крейта. Сначала зададим сигнатуру `search`, как показано в листинге 12-13, а тело временно заменим макросом `unimplemented!`.
 
 <span class="filename">Файл: src/lib.rs</span>
 
 ```rust
-use std::error::Error;
-use std::fs;
-
-pub struct Config {
-    pub query: String,
-    pub file_path: String,
-}
-
-impl Config {
-    pub fn build(args: &[String]) -> Result<Config, &'static str> {
-        // --snip--
-    }
-}
-
-pub fn run(config: Config) -> Result<(), Box<dyn Error>> {
-    // --snip--
+pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
+    unimplemented!();
 }
 ```
 
-<span class="caption">Листинг 12-13. Перемещение <code>Config</code> и <code>run</code> в <em>src/lib.rs</em></span>
+<span class="caption">Листинг 12-13. Определение функции <code>search</code> в <em>src/lib.rs</em></span>
 
-Мы добавили спецификатор доступа `pub` к структуре `Config`, а также её полям, к методу `build` и функции `run`. Теперь у нас есть библиотечный крейт, который содержит публичный API, который мы можем протестировать!
+Ключевое слово `pub` делает `search` частью открытого API библиотечного крейта. Теперь у нас есть библиотечная функция, которую можно вызывать из бинарного крейта и тестировать отдельно.
 
-Теперь нам нужно подключить код, который мы переместили в *src/lib.rs,* в область видимости бинарного крейта внутри *src/main.rs*, как показано в листинге 12-14.
+Теперь введём `search` из *src/lib.rs* в область видимости бинарного крейта и вызовем её, как показано в листинге 12-14.
 
 <span class="filename">Файл: src/main.rs</span>
 
@@ -502,7 +479,9 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
 
 <span class="caption">Листинг 12-14. Использование крейта библиотеки <code>minigrep</code> внутри <em>src/main.rs</em></span>
 
-Мы добавляем `use minigrep::Config` для подключения типа `Config` из крейта библиотеки в область видимости бинарного крейта и добавляем к имени функции `run` префикс нашего крейта. Теперь все функции должны быть подключены и должны работать. Запустите программу с `cargo run` и убедитесь, что все работает правильно.
+Строка `use minigrep::search` вводит библиотечную функцию в область видимости. В `run` вместо печати всего файла мы вызываем `search`, передаём ей `config.query` и `contents`, а затем выводим только совпавшие строки. Одновременно можно удалить диагностические `println!` из `main`, чтобы при успешной работе программа печатала только результаты поиска.
+
+Обратите внимание: `search` сначала собирает все результаты в вектор и лишь затем начинается печать. При обработке большого файла это может задерживать появление первых результатов. В главе 13 мы обсудим, как улучшить такой код с помощью итераторов.
 
 Уф! Было много работы, но мы настроены на будущий успех. Теперь проще обрабатывать ошибки и мы сделали код более модульным. С этого момента почти вся наша работа будет выполняться внутри *src/lib.rs*.
 
@@ -512,5 +491,5 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
 [Главе 13]: /RustTranslate/book/13-functional-features/
 [функцию `Guess::new` написанную в листинге 9-13]: /RustTranslate/book/09-to-panic-or-not-to-panic/#creating-custom-types-for-validation
 [как обсуждалось в главе 9]: /RustTranslate/book/09-to-panic-or-not-to-panic/#guidelines-for-error-handling
-[главе 17]: /RustTranslate/book/18-oop/
+[главе 18]: /RustTranslate/book/18-oop/
 [главе 9]: /RustTranslate/book/09-recoverable-errors-with-result/#a-shortcut-for-propagating-errors-the--operator

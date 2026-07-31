@@ -243,7 +243,7 @@ export const bookSidebar = [
         "slug": "book/11-writing-tests"
       },
       {
-        "label": "11.2. Контролирование хода выполнения тестов",
+        "label": "11.2. Управление запуском тестов",
         "slug": "book/11-running-tests"
       },
       {
@@ -272,7 +272,7 @@ export const bookSidebar = [
         "slug": "book/12-improving-error-handling-and-modularity"
       },
       {
-        "label": "12.4. Развитие функциональности библиотеки разработкой на основе тестов",
+        "label": "12.4. Добавление функциональности через разработку на основе тестов",
         "slug": "book/12-testing-the-librarys-functionality"
       },
       {
@@ -280,7 +280,7 @@ export const bookSidebar = [
         "slug": "book/12-working-with-environment-variables"
       },
       {
-        "label": "12.6. Запись сообщений ошибок в поток ошибок вместо стандартного потока вывода",
+        "label": "12.6. Перенаправление ошибок в стандартный поток ошибок",
         "slug": "book/12-writing-to-stderr-instead-of-stdout"
       }
     ]
