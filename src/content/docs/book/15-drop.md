@@ -1,25 +1,20 @@
 ---
 title: "Запуск кода при очистке с помощью типажа Drop"
-description: "Черновой русский перевод раздела «Запуск кода при очистке с помощью типажа Drop» официальной книги по Rust."
+description: "Проверенный русский перевод раздела о типажe Drop и очистке ресурсов."
 sourceFile: ch15-03-drop.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="running-code-on-cleanup-with-the-drop-trait" class="source-anchor"></a>
 
@@ -76,6 +71,8 @@ Dropping CustomSmartPointer with data `my stuff`!
 ```
 
 Rust автоматически вызывал `drop` в момент выхода наших экземпляров из области видимости, тем самым выполнив заданный нами код. Переменные удаляются в обратном порядке их создания, поэтому `d` была удалена до `c`. Цель этого примера — дать вам наглядное представление о том, как работает метод `drop`; в типичных случаях вы будете задавать код очистки, который должен выполнить ваш тип, а не печатать сообщение.
+
+<a id="dropping-a-value-early-with-std-mem-drop" class="source-anchor"></a>
 
 ### Раннее удаление значения с помощью `std::mem::drop`
 

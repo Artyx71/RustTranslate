@@ -87,6 +87,13 @@ REVIEWED_SOURCES = {
     "ch14-03-cargo-workspaces.md",
     "ch14-04-installing-binaries.md",
     "ch14-05-extending-cargo.md",
+    "ch15-00-smart-pointers.md",
+    "ch15-01-box.md",
+    "ch15-02-deref.md",
+    "ch15-03-drop.md",
+    "ch15-04-rc.md",
+    "ch15-05-interior-mutability.md",
+    "ch15-06-reference-cycles.md",
 }
 
 APPENDIX_TITLES_RU = {

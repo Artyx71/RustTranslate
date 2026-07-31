@@ -336,37 +336,37 @@
     "src/content/docs/book/15-smart-pointers.md": {
       "source": "ch15-00-smart-pointers.md",
       "sha256": "adf324198a3eb791ba5828cee69a201f3f2e6f8493280bfb5c897e8b50fca0f1",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/15-box.md": {
       "source": "ch15-01-box.md",
       "sha256": "67822be0c96dcae16057dadf4cb17d685586a8165f42134871c3e0590b5adf09",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/15-deref.md": {
       "source": "ch15-02-deref.md",
       "sha256": "36001d087e5aeabe658ce2689fe7c286c774fc74045841d62f6cf01108d0980e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/15-drop.md": {
       "source": "ch15-03-drop.md",
       "sha256": "b7be9004339b812131797124d5afc0658b35197e21de39d39ba7af814ad7488c",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/15-rc.md": {
       "source": "ch15-04-rc.md",
       "sha256": "3ef419d9f6d39ad665238bd0ead40f7ad65485e8762a8f8f64dd13d7152e5868",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/15-interior-mutability.md": {
       "source": "ch15-05-interior-mutability.md",
       "sha256": "44b89630fd7ba91ef3916854e849623118219d900adb94ad1e13a870a3dba8ed",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/15-reference-cycles.md": {
       "source": "ch15-06-reference-cycles.md",
       "sha256": "63e59efb318ea3cf88df11b3f87528bd221abfd25174f8a0388a445c41018e71",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/16-concurrency.md": {
       "source": "ch16-00-concurrency.md",

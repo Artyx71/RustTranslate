@@ -1,27 +1,22 @@
 ---
 title: "Ссылочные зацикливания могут приводить к утечке памяти"
-description: "Черновой русский перевод раздела «Ссылочные зацикливания могут приводить к утечке памяти» официальной книги по Rust."
+description: "Проверенный русский перевод раздела о ссылочных циклах, Rc<T> и Weak<T>."
 sourceFile: ch15-06-reference-cycles.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <a id="preventing-reference-cycles-turning-an-rct-into-a-weakt" class="compat-anchor"></a>
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="reference-cycles-can-leak-memory" class="source-anchor"></a>
 
@@ -141,6 +136,7 @@ a rc count after changing a = 2
 В качестве примера, вместо того чтобы использовать список чей элемент знает только о следующем элементе, мы создадим дерево, чьи элементы знают о своих дочерних элементах *и* о своих родительских элементах.
 
 <a id="creating-a-tree-data-structure" class="source-anchor"></a>
+<a id="creating-a-tree-data-structure-a-node-with-child-nodes" class="compat-anchor"></a>
 
 #### Создание древовидной структуры данных: `Node` с дочерними узлами
 

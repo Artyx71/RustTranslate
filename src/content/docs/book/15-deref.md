@@ -1,29 +1,25 @@
 ---
 title: "Обращение с умными указателями как с обычными ссылками с помощью Deref типажа"
-description: "Черновой русский перевод раздела «Обращение с умными указателями как с обычными ссылками с помощью Deref типажа» официальной книги по Rust."
+description: "Проверенный русский перевод раздела о Deref и разыменовывающем приведении."
 sourceFile: ch15-02-deref.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-07-31
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <a id="treating-smart-pointers-like-regular-references-with-the-deref-trait" class="compat-anchor"></a>
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: проверено · перевод сообщества</span>
 </div>
 
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
-
 <a id="treating-smart-pointers-like-regular-references" class="source-anchor"></a>
+<a id="treating-smart-pointers-like-regular-references-with-deref" class="compat-anchor"></a>
 
 Используя трейт `Deref`, вы можете изменить поведение *оператора разыменования* `*` (не путать с операторами умножения или глобального подключения). Реализовав `Deref` таким образом, что умный указатель может рассматриваться как обычная ссылка, вы можете писать код, оперирующий ссылками, а также использовать этот код с умными указателями.
 
@@ -33,7 +29,8 @@ sidebar:
 
 <!-- Old link, do not remove -->
 
-<a id="following-the-pointer-to-the-value-with-the-dereference-operator"></a>
+<a id="following-the-pointer-to-the-value-with-the-dereference-operator" class="compat-anchor"></a>
+<a id="following-the-pointer-to-the-value" class="compat-anchor"></a>
 
 <a id="following-the-reference-to-the-value" class="source-anchor"></a>
 
@@ -166,6 +163,7 @@ error: could not compile `deref-example` (bin "deref-example") due to 1 previous
 Наш тип `MyBox<T>` не может быть разыменован, потому что мы не реализовали эту возможность. Чтобы включить разыменование с помощью оператора `*`, мы реализуем типаж `Deref`.
 
 <a id="implementing-the-deref-trait" class="source-anchor"></a>
+<a id="treating-a-type-like-a-reference-by-implementing-the-deref-trait" class="compat-anchor"></a>
 
 ### Трактование типа как ссылки реализуя типаж `Deref`
 
@@ -187,7 +185,7 @@ impl<T> Deref for MyBox<T> {
 
 <span class="caption">Листинг 15-10: Реализация <code>Deref</code> для типа <code>MyBox&lt;T&gt;</code></span>
 
-Синтаксис `type Target = T;` определяет связанный тип для использования у типажа `Deref`. Связанные типы - это немного другой способ объявления обобщённого параметра, но пока вам не нужно о них беспокоиться; мы рассмотрим их более подробно в главе 19.
+Синтаксис `type Target = T;` задаёт связанный тип типажа `Deref`. Связанные типы — ещё один способ объявления обобщённого параметра; подробнее они рассматриваются в главе 20.
 
 Мы заполним тело метода `deref` оператором `&self.0 `, чтобы `deref` вернул ссылку на значение, к которому мы хотим получить доступ с помощью оператора `*`; вспомним из раздела ["Using Tuple Structs without Named Fields to Create Different Types"] главы 5, что `.0` получает доступ к первому значению в кортежной структуре. Функция `main` в листинге 15-9, которая вызывает `*` для значения `MyBox<T>`, теперь компилируется, и проверки проходят!
 
@@ -206,8 +204,11 @@ Rust заменяет оператор `*` вызовом метода `deref` �
 Обратите внимание, что оператор `*` заменён вызовом метода `deref`, а затем вызовом оператора `*` только один раз, каждый раз, когда мы используем `*` в коде. Поскольку замена оператора `*` не повторяется бесконечно, мы получаем данные типа `i32`, которые соответствуют `5` в `assert_eq!` листинга 15-9.
 
 <a id="using-deref-coercion-in-functions-and-methods" class="source-anchor"></a>
+<a id="using-deref-coercions-in-functions-and-methods" class="compat-anchor"></a>
 
-### Неявные разыменованные приведения с функциями и методами<a id="implicit-deref-coercions-with-functions-and-methods"></a>
+<a id="implicit-deref-coercions-with-functions-and-methods" class="compat-anchor"></a>
+
+### Неявные разыменованные приведения с функциями и методами
 
 *Разыменованное приведение* преобразует ссылку на тип, который реализует признак `Deref`, в ссылку на другой тип. Например, deref coercion может преобразовать `&String` в `&str`, потому что `String` реализует признак `Deref`, который возвращает `&str`. Deref coercion - это удобный механизм, который Rust использует для аргументов функций и методов, и работает только для типов, реализующих признак `Deref`. Это происходит автоматически, когда мы передаём в качестве аргумента функции или метода ссылку на значение определённого типа, которое не соответствует типу параметра в определении функции или метода. В результате серии вызовов метода `deref` тип, который мы передали, преобразуется в тип, необходимый для параметра.
 
@@ -258,6 +259,7 @@ fn main() {
 Когда типаж `Deref` определён для задействованных типов, Rust проанализирует типы и будет использовать `Deref::deref` столько раз, сколько необходимо, чтобы получить ссылку, соответствующую типу параметра. Количество раз, которое нужно вставить `Deref::deref` определяется во время компиляции, поэтому использование разыменованного приведения не имеет накладных расходов во время выполнения!
 
 <a id="handling-deref-coercion-with-mutable-references" class="source-anchor"></a>
+<a id="how-deref-coercion-interacts-with-mutability" class="compat-anchor"></a>
 
 ### Как разыменованное приведение взаимодействует с изменяемостью
 
