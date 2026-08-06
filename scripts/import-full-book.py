@@ -114,6 +114,12 @@ REVIEWED_SOURCES = {
     "ch19-01-all-the-places-for-patterns.md",
     "ch19-02-refutability.md",
     "ch19-03-pattern-syntax.md",
+    "ch20-00-advanced-features.md",
+    "ch20-01-unsafe-rust.md",
+    "ch20-02-advanced-traits.md",
+    "ch20-03-advanced-types.md",
+    "ch20-04-advanced-functions-and-closures.md",
+    "ch20-05-macros.md",
 }
 
 APPENDIX_TITLES_RU = {

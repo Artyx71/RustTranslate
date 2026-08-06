@@ -471,32 +471,32 @@
     "src/content/docs/book/20-advanced-features.md": {
       "source": "ch20-00-advanced-features.md",
       "sha256": "dc250ffa5f82d92ee01e7a6bf46ac6fb7b1f71f0ae368bbb5fe88d71b1f6e5e5",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/20-unsafe-rust.md": {
       "source": "ch20-01-unsafe-rust.md",
       "sha256": "5d91b909eec72d9a9438ed2f9d6db65cfa1243e607109d4f152e0be8e2295d7b",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/20-advanced-traits.md": {
       "source": "ch20-02-advanced-traits.md",
       "sha256": "f544ee583a8c59cfaad510536590be8723547c299c39b44a7bad22b7eb1acdea",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/20-advanced-types.md": {
       "source": "ch20-03-advanced-types.md",
       "sha256": "640f8f52f31cf573a6a1f64dbbdebfe7f36f54a3f42a8cf22c42e7658e75960e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/20-advanced-functions-and-closures.md": {
       "source": "ch20-04-advanced-functions-and-closures.md",
       "sha256": "cfbbca957a9a1657c75e2d61a511643b06ffffbbb57da101ab2da6eccca97bf4",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/20-macros.md": {
       "source": "ch20-05-macros.md",
       "sha256": "403fb3429c4c11ef118a31477aae7ce73cfcc0a2776289faac1a797c7f57f173",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/21-final-project-a-web-server.md": {
       "source": "ch21-00-final-project-a-web-server.md",
