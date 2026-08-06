@@ -120,6 +120,10 @@ REVIEWED_SOURCES = {
     "ch20-03-advanced-types.md",
     "ch20-04-advanced-functions-and-closures.md",
     "ch20-05-macros.md",
+    "ch21-00-final-project-a-web-server.md",
+    "ch21-01-single-threaded.md",
+    "ch21-02-multithreaded.md",
+    "ch21-03-graceful-shutdown-and-cleanup.md",
 }
 
 APPENDIX_TITLES_RU = {
