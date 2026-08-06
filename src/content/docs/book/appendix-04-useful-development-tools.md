@@ -1,25 +1,20 @@
 ---
 title: "Приложение D: Полезные инструменты разработки"
-description: "Черновой русский перевод раздела «Приложение D: Полезные инструменты разработки» официальной книги по Rust."
+description: "Проверенный русский перевод раздела «Приложение D: Полезные инструменты разработки» официальной книги по Rust."
 sourceFile: appendix-04-useful-development-tools.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-08-06
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: сверено с оригиналом</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="appendix-d-useful-development-tools" class="source-anchor"></a>
 

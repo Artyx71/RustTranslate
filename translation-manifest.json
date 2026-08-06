@@ -1,7 +1,7 @@
 {
   "upstream": "https://github.com/rust-lang/book",
   "sourceCommit": "917544888a55e4da7109bdba8c88c893c0da70f4",
-  "checkedAt": "2026-07-31",
+  "checkedAt": "2026-08-06",
   "pages": {
     "src/content/docs/book/title-page.md": {
       "source": "title-page.md",
@@ -11,7 +11,7 @@
     "src/content/docs/book/foreword.md": {
       "source": "foreword.md",
       "sha256": "d4e3371ec06389a6125a11b34bf14db8f12ec608dd93e49b4ae92c5e8293978a",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/introduction.md": {
       "source": "ch00-00-introduction.md",
@@ -521,42 +521,42 @@
     "src/content/docs/book/appendix-00.md": {
       "source": "appendix-00.md",
       "sha256": "40d28cc6e2850568c1f627748ef35fcce0afe898b3ad1b326e075a843ebb0d38",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/appendix-01-keywords.md": {
       "source": "appendix-01-keywords.md",
       "sha256": "9178c0420eb760c7c8fc7dd3a5c6d790c133f66968a9cac90f71c743c65ed8d6",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/appendix-02-operators.md": {
       "source": "appendix-02-operators.md",
       "sha256": "bc33afa09cd57576dacd399d348950fa5bc8a3642818c1bc05ddbc088c0c5514",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/appendix-03-derivable-traits.md": {
       "source": "appendix-03-derivable-traits.md",
       "sha256": "5ea4664c1cda3c660cf77a247296c730f0d4e3734d702c0f02726cd690474d8e",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/appendix-04-useful-development-tools.md": {
       "source": "appendix-04-useful-development-tools.md",
       "sha256": "528432253e5d52f4bd0b08de53b634026f85ff993200639f378af9a82295408b",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/appendix-05-editions.md": {
       "source": "appendix-05-editions.md",
       "sha256": "4f116f147d8f51119240b8aa235be830b86cf1d5f12ebca21c8ceeaa7bcfa73f",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/appendix-06-translation.md": {
       "source": "appendix-06-translation.md",
       "sha256": "abaff80fa1c28b88d5e48518f3954b72b320135787abe542d9b7f09ac51336a2",
-      "status": "draft"
+      "status": "reviewed"
     },
     "src/content/docs/book/appendix-07-nightly-rust.md": {
       "source": "appendix-07-nightly-rust.md",
       "sha256": "87fcdd7cc2df1a8430a9044369e077ac60eda4a0902999542a984dc92a2ddc0c",
-      "status": "draft"
+      "status": "reviewed"
     }
   }
 }

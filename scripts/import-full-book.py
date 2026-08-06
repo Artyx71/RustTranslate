@@ -23,6 +23,7 @@ from pathlib import Path
 
 REVIEWED_SOURCES = {
     "title-page.md",
+    "foreword.md",
     "ch00-00-introduction.md",
     "ch01-00-getting-started.md",
     "ch01-01-installation.md",
@@ -124,6 +125,14 @@ REVIEWED_SOURCES = {
     "ch21-01-single-threaded.md",
     "ch21-02-multithreaded.md",
     "ch21-03-graceful-shutdown-and-cleanup.md",
+    "appendix-00.md",
+    "appendix-01-keywords.md",
+    "appendix-02-operators.md",
+    "appendix-03-derivable-traits.md",
+    "appendix-04-useful-development-tools.md",
+    "appendix-05-editions.md",
+    "appendix-06-translation.md",
+    "appendix-07-nightly-rust.md",
 }
 
 APPENDIX_TITLES_RU = {

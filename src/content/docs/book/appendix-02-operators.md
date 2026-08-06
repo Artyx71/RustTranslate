@@ -1,25 +1,20 @@
 ---
 title: "Приложение B: Операторы и символы"
-description: "Черновой русский перевод раздела «Приложение B: Операторы и символы» официальной книги по Rust."
+description: "Проверенный русский перевод раздела «Приложение B: Операторы и символы» официальной книги по Rust."
 sourceFile: appendix-02-operators.md
 sourceCommit: 917544888a55e4da7109bdba8c88c893c0da70f4
-reviewStatus: draft
-lastUpdated: 2026-07-30
+reviewStatus: reviewed
+lastUpdated: 2026-08-06
 sidebar:
   badge:
-    text: черновик
-    variant: caution
+    text: проверено
+    variant: success
 ---
 
 <div class="translation-meta">
   <span>Оригинал: <code>9175448</code></span>
-  <span>Статус: черновик · перевод сообщества</span>
+  <span>Статус: сверено с оригиналом</span>
 </div>
-
-:::caution[Требуется редакторская сверка]
-Раздел опубликован полностью, но ещё не прошёл построчную техническую проверку
-против актуального английского оригинала. Код и команды не переводились.
-:::
 
 <a id="appendix-b-operators-and-symbols" class="source-anchor"></a>
 
@@ -55,9 +50,11 @@ sidebar:
 `,` | `expr, expr` | Разделитель аргументов и элементов |
 `-` | `- expr` | Арифметическое отрицание | `Neg`
 `-` | `expr - expr` | Арифметическое вычитание | `Sub`
-`-` | `var -= expr` | Арифметическое вычитание и присваивание | `SubAssign`
+`-=` | `var -= expr` | Арифметическое вычитание и присваивание | `SubAssign`
 `->` | `fn(...) -> type`, <code>&amp;vert;...&amp;vert; -&gt; type</code> | ... |
 `.` | `expr.ident` | Доступ к элементу |
+`.` | `expr.ident(expr, ...)` | Вызов метода |
+`.` | `expr.0`, `expr.1` и так далее | Индексация кортежа |
 `..` | `..`, `expr..`, `..expr`, `expr..expr` | Указывает на диапазон чисел, исключая правый | `PartialOrd`
 `..=` | `..=expr`, `expr..=expr` | Указывает на диапазон чисел, включая правый | `PartialOrd`
 `..` | `..expr` | Синтаксис обновления структуры |
