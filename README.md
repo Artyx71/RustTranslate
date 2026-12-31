@@ -6,7 +6,7 @@
 
 В [манифесте](translation-manifest.json) 111 страниц, включая предисловие, введение, 21 главу и приложения. В основе издания — работа [русскоязычного сообщества Rust](https://github.com/rust-lang-ru/book).
 
-[Читать главы на GitHub](src/content/docs/book/) · [Как отслеживается оригинал](scripts/check-upstream.mjs) · [Проверка сайта](scripts/check-built-site.mjs)
+**[Читать онлайн](https://artyx71.github.io/RustTranslate/)** · [Начать с введения](https://artyx71.github.io/RustTranslate/book/introduction/) · [Читать главы на GitHub](src/content/docs/book/) · [Как отслеживается оригинал](scripts/check-upstream.mjs) · [Проверка сайта](scripts/check-built-site.mjs)
 
 ## Как проверить перевод после обновления книги
 
